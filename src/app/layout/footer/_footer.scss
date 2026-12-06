@@ -1,0 +1,94 @@
+.site-footer {
+  padding: 50px 0 22px;
+  background: var(--tan);
+}
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 0.65fr 1fr;
+  gap: 38px;
+}
+.site-footer {
+  h2 {
+    color: var(--red-dark);
+    font-size: 18px;
+    margin-bottom: 9px;
+  }
+  p {
+    color: var(--muted);
+    font-size: 13px;
+  }
+  .wordmark {
+    margin-bottom: 8px;
+  }
+  .wordmark .foundry-mark {
+    width: 32px;
+    height: 32px;
+    font-size: 30px;
+  }
+  .icon-links {
+    border: 0;
+    padding: 0;
+  }
+}
+.newsletter {
+  display: flex;
+  align-items: stretch;
+  margin-top: 12px;
+  max-width: 400px;
+  box-shadow: var(--small-shadow);
+  button {
+    border: var(--outline);
+    margin-left: -1px;
+    padding-inline: 9px;
+  }
+  button .material-icons,
+  + .newsletter-status .material-icons {
+    font-size: 17px;
+  }
+}
+.newsletter-status {
+  margin-top: 9px;
+  font-weight: 600;
+}
+.floor-hours {
+  font-size: 12px;
+  color: var(--teal-dark);
+  dt {
+    color: var(--ink);
+    font-weight: 600;
+  }
+  div + div {
+    margin-top: 5px;
+  }
+}
+.footer-nav {
+  display: grid;
+  justify-items: start;
+  gap: 4px;
+  font-size: 11px;
+  a:hover {
+    text-decoration: underline;
+  }
+}
+.site-footer .copyright {
+  margin-top: 36px;
+  border-top: 1px solid var(--ink);
+  padding-top: 16px;
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  font-size: 10px;
+}
+
+@media (max-width: 1050px) {
+  .footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+}
