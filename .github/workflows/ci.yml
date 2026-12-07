@@ -13,79 +13,15 @@ concurrency:
 
 jobs:
   checks:
-    name: ${{ matrix.os }} / Node ${{ matrix.node }}
-    runs-on: ${{ matrix.os }}
-    timeout-minutes: 25
-    strategy:
-      fail-fast: false
-      matrix:
-        os: [ubuntu-latest, windows-latest]
-        node: ['24.x']
-    env:
-      VITE_SITE_URL: https://foundry-barbell.example
-    steps:
-      - name: Check out repository
-        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
-        with:
-          persist-credentials: false
-
-      - name: Set up Node.js
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
-        with:
-          node-version: ${{ matrix.node }}
-          cache: npm
-
-      - name: Install dependencies
-        run: npm ci
-
-      - name: Audit dependencies
-        run: npm audit --audit-level=low
-
-      - name: Lint source files
-        run: npm run lint
-
-      - name: Run unit tests
-        run: npm run test:unit
-
-      - name: Run integration tests
-        run: npm run test:integration
-
-      - name: Validate non-indexable preview
-        if: runner.os == 'Linux'
-        env:
-          VITE_SITE_URL: ''
-        run: |
-          npm run build
-          npm run test:quality
-
-      - name: Build production bundle
-        run: npm run build
-
-      - name: Validate production output
-        run: npm run test:quality
-
-      - name: Install Chromium on Linux
-        if: runner.os == 'Linux'
-        run: npx playwright install --with-deps chromium
-
-      - name: Install Chromium on Windows
-        if: runner.os == 'Windows'
-        run: npx playwright install chromium
-
-      - name: Run end-to-end tests against the production build
-        env:
-          PLAYWRIGHT_JUNIT_OUTPUT_FILE: test-results/junit.xml
-        run: npm run test:e2e -- --reporter=list,junit
-
-      - name: Upload Playwright results
-        if: always() && !cancelled() && !env.ACT
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: playwright-${{ matrix.os }}-node-${{ matrix.node }}
-          path: |
-            test-results/
-          if-no-files-found: ignore
-          retention-days: 7
+    uses: ./.github/workflows/website-checks.yml
+    with:
+      node-versions: '["24.x"]'
+      audit: true
+      unit: true
+      integration: true
+      quality: true
+      preview-quality: true
+      site-url: 'https://foundry-barbell.example'
 
   codeql:
     name: CodeQL

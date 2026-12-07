@@ -1,21 +1,3 @@
-import js from '@eslint/js'
-import vue from 'eslint-plugin-vue'
-import globals from 'globals'
+import { websiteLint } from './config/eslint-base.js'
 
-export default [
-  { ignores: ['dist/**', 'test-results/**', 'playwright-report/**'] },
-  js.configs.recommended,
-  ...vue.configs['flat/essential'],
-  {
-    files: ['src/**/*.{js,vue}'],
-    languageOptions: { globals: globals.browser },
-  },
-  {
-    files: ['server/**/*.js'],
-    languageOptions: { globals: globals.node },
-  },
-  {
-    files: ['*.config.js', 'test/integration/**/*.js'],
-    languageOptions: { globals: globals.node },
-  },
-]
+export default websiteLint()
