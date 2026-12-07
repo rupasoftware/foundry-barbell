@@ -34,15 +34,13 @@ export function createSeoFiles(html, origin) {
     '<meta property="og:site_name" content="Foundry Barbell Club">',
     `<meta property="og:title" content="${title}">`,
     `<meta property="og:description" content="${description}">`,
-    `<meta name="twitter:card" content="${canonical ? 'summary_large_image' : 'summary'}">`,
+    '<meta name="twitter:card" content="summary">',
     `<meta name="twitter:title" content="${title}">`,
     `<meta name="twitter:description" content="${description}">`,
   ]
 
   if (canonical) {
     const url = escapeHtml(canonical)
-    const image = url + 'social-card.png'
-    const imageAlt = 'Emblema do Foundry Barbell Club e chamada para o treino de força'
     const schema = {
       '@context': 'https://schema.org',
       '@type': 'WebSite',
@@ -54,12 +52,6 @@ export function createSeoFiles(html, origin) {
     tags.push(
       `<link rel="canonical" href="${url}">`,
       `<meta property="og:url" content="${url}">`,
-      `<meta property="og:image" content="${image}">`,
-      '<meta property="og:image:width" content="1200">',
-      '<meta property="og:image:height" content="630">',
-      `<meta property="og:image:alt" content="${imageAlt}">`,
-      `<meta name="twitter:image" content="${image}">`,
-      `<meta name="twitter:image:alt" content="${imageAlt}">`,
       `<script type="application/ld+json">${JSON.stringify(schema)}</script>`,
     )
   }
