@@ -1,5 +1,5 @@
 @use 'base/tokens';
 @use 'base/base';
-@use '../../app/layout/header/header';
-@use '../../app/layout/footer/footer';
-@use '../../pages/home';
+@use '../../app/layouts/styles/header';
+@use '../../app/layouts/styles/footer';
+@use '../../domains/home/styles/home';

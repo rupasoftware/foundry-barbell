@@ -22,7 +22,7 @@ test('production HTML exposes the Portuguese landing page and working anchors wi
   assert.ok(main?.includes('Forje fibra que resiste ao tempo.'))
   assert.match(html, /<footer\b/)
   assert.match(html, /property="og:locale" content="pt_BR"/)
-  assert.match(html, /name="twitter:card"/)
+  assert.match(html, /name="twitter:card" content="summary"/)
 
   const ids = new Set([...html.matchAll(/\bid="([^"]+)"/g)].map(([, id]) => id))
   const anchors = [...html.matchAll(/\bhref="#([^"]+)"/g)].map(([, id]) => id)
@@ -36,15 +36,10 @@ test('crawler files and social metadata match the build environment', () => {
   assert.match(read('404.html'), /content="noindex, follow"/)
   assert.ok(existsSync(new URL('favicon.svg', dist)))
 
-  const image = readFileSync(new URL('social-card.png', dist))
-  assert.equal(image.readUInt32BE(16), 1200)
-  assert.equal(image.readUInt32BE(20), 630)
-
   if (origin) {
     const canonical = origin + '/'
     assert.match(html, /content="index, follow"/)
     assert.ok(html.includes(`rel="canonical" href="${canonical}"`))
-    assert.ok(html.includes(`content="${canonical}social-card.png"`))
     assert.ok(robots.includes(`Sitemap: ${canonical}sitemap.xml`))
     assert.ok(read('sitemap.xml').includes(`<loc>${canonical}</loc>`))
   } else {
@@ -65,8 +60,5 @@ test('public build excludes Mailtrap bindings and private API implementation', (
     assert.ok(!/MAILTRAP_API_TOKEN|sandbox\.api\.mailtrap\.io/.test(read(file)), file)
   }
 
-  assert.deepEqual(JSON.parse(read('_routes.json')).include, [
-    '/api/reservation',
-    '/api/newsletter',
-  ])
+  assert.equal(existsSync(new URL('_routes.json', dist)), false)
 })

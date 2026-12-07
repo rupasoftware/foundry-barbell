@@ -51,32 +51,15 @@ npm run preview
 
 O Vite gera o build em `dist/`. A prévia local fica em [http://localhost:4173](http://localhost:4173).
 
-### Publicação e SEO
+### Form submission API
 
-O build gera o HTML da landing page em português do Brasil. Defina `VITE_SITE_URL` em `.env.production.local` ou no ambiente de build com a origem HTTPS pública do site. A configuração habilita a indexação e gera a URL canônica, o sitemap e os metadados absolutos de compartilhamento. Sem essa variável, o build fica em modo de prévia com `noindex`. No Docker Compose, defina a variável no ambiente ou no arquivo `.env` do Compose.
+Vite serves the reservation and newsletter endpoints during development and preview. In production, Nginx proxies both endpoints to the Node.js service in Docker Compose.
 
-```sh
-npm run test:unit
-npm run build
-npm run test:quality
-npm run test:e2e
-```
-
-Os testes de qualidade leem o conteúdo de `dist/` e verificam os metadados, as âncoras e os limites de tamanho dos arquivos. A CI roda os testes em Linux e Windows e executa a análise CodeQL separadamente.
-
-### Formulários no Cloudflare Pages
-
-O deploy usa o diretório `dist/` e as funções na pasta `functions/`. O comando de build no Cloudflare Pages é `npm run build`. A compatibilidade Node.js do Worker está configurada no `wrangler.jsonc`.
-
-Para rodar localmente, use `.env.example` como referência para criar um arquivo `.dev.vars` com as variáveis de e-mail. No Cloudflare Pages, configure as mesmas variáveis no ambiente e armazene `MAILTRAP_API_TOKEN` como segredo. O modo padrão `sandbox` precisa do ID da caixa de entrada. Para entregas reais, use `MAILTRAP_MODE=sending` com remetente de domínio verificado e token de envio.
+Use `.env.example` to configure Mailtrap. Vite reads local settings from `.env.local`; Docker Compose reads its environment or a `.env` file. Sandbox mode uses the configured Mailtrap inbox. Sending mode requires a verified sender.
 
 ```sh
-npm run build
-npm run preview:pages
 npm run test:integration
 ```
-
-A reserva gera uma referência quando o Mailtrap aceita a notificação. A newsletter encaminha o pedido para `CONTACT_EMAIL_TO`, com o e-mail do visitante como endereço de resposta. A gestão da lista de assinantes fica com a equipe do clube. A prévia do Vite e o contêiner Nginx servem apenas os arquivos do frontend. Para testar os formulários no navegador, use a prévia do Pages.
 
 ### Docker
 

@@ -1,10 +1,10 @@
 <script setup>
 import { shallowRef } from 'vue'
 import { useI18n } from 'vue-i18n'
-import ClubMark from '../shared/ui/ClubMark.vue'
-import SectionIntro from '../shared/ui/SectionIntro.vue'
-import BookTraining from './sections/BookTraining.vue'
-import { clubStats, coaches, plans, spaces, testimonials, tracks, values } from './content'
+import ClubMark from '../../../shared/ui/ClubMark.vue'
+import SectionIntro from '../../../shared/ui/SectionIntro.vue'
+import BookTraining from '../sections/BookTraining.vue'
+import { clubStats, coaches, plans, spaces, testimonials, tracks, values } from '../data/content'
 
 const { locale, t } = useI18n({ useScope: 'global' })
 const selection = shallowRef(null)

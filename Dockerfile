@@ -7,9 +7,20 @@ RUN npm ci
 COPY index.html vite.config.js ./
 COPY public/ ./public/
 COPY src/ ./src/
+COPY server/ ./server/
 COPY scripts/ ./scripts/
 ARG VITE_SITE_URL
 RUN npm run build
+
+FROM node:24-bookworm-slim AS submission-api
+WORKDIR /app
+COPY package.json package-lock.json ./
+RUN npm ci --omit=dev
+COPY server/ ./server/
+COPY src/domains/home/data/content.js ./src/domains/home/data/content.js
+COPY src/app/i18n/locales/pt-BR.json ./src/app/i18n/locales/pt-BR.json
+USER node
+CMD ["node", "server/index.js"]
 
 FROM nginxinc/nginx-unprivileged:stable-alpine AS runtime
 COPY nginx.conf /etc/nginx/conf.d/default.conf

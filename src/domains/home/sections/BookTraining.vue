@@ -1,9 +1,9 @@
 <script setup>
 import { computed, nextTick, reactive, shallowRef, useTemplateRef, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { submitForm } from '../../shared/api/submissions'
-import { coaches, hours, plans, tracks } from '../content'
-import SectionIntro from '../../shared/ui/SectionIntro.vue'
+import { submitForm } from '../../../shared/api/submissions'
+import { coaches, hours, plans, tracks } from '../data/content'
+import SectionIntro from '../../../shared/ui/SectionIntro.vue'
 
 const { t } = useI18n({ useScope: 'global' })
 

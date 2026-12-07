@@ -11,10 +11,7 @@
     "test:e2e": "playwright test",
     "test:unit": "node --test \"test/unit/**/*.test.js\"",
     "test:quality": "node --test \"test/quality/**/*.test.js\"",
-    "preview:pages": "wrangler pages dev dist",
-    "check:functions": "wrangler pages functions build --compatibility-date 2026-12-06 --compatibility-flags nodejs_compat --outdir node_modules/.foundry-pages",
-    "test:integration": "node --test test/integration/submissions.test.js",
-    "pretest:integration": "npm run check:functions"
+    "test:integration": "node --test test/integration/submissions.test.js"
   },
   "dependencies": {
     "@fontsource/lora": "^5.3.1",
@@ -32,11 +29,9 @@
     "eslint": "10.15.0",
     "eslint-plugin-vue": "10.12.1",
     "globals": "17.14.0",
-    "miniflare": "5.20261201.0-beta",
     "sass-embedded": "^1.108.2",
     "vite": "^8.2.2",
-    "vue-eslint-parser": "10.4.2",
-    "wrangler": "^4.171.0"
+    "vue-eslint-parser": "10.4.2"
   },
   "engines": {
     "node": "^22.18.0 || >=24.12.0"

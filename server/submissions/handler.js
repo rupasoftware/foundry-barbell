@@ -1,6 +1,6 @@
-import { coaches, hours, plans, tracks } from '../src/pages/content.js'
-import messages from '../src/app/i18n/locales/pt-BR.json' with { type: 'json' }
-import { createMailtrapSender, readMailConfig } from './mailtrap.js'
+import { coaches, hours, plans, tracks } from '../../src/domains/home/data/content.js'
+import messages from '../../src/app/i18n/locales/pt-BR.json' with { type: 'json' }
+import { createMailtrapSender, readMailConfig } from './adapters/mailtrap.js'
 
 const maxBodyBytes = 8192
 const rateWindowMs = 60_000
@@ -116,13 +116,14 @@ export function createSubmissionHandler(kind, createSender = createMailtrapSende
     return true
   }
 
-  return async ({ request, env }) => {
+  return async ({ request, env, clientAddress }) => {
     if (request.method !== 'POST') return respond(405, null, { Allow: 'POST' })
 
     const origin = request.headers.get('origin')
+    const publicOrigin = URL.parse(env.SUBMISSIONS_PUBLIC_ORIGIN || '')?.origin
     if (
       request.headers.get('sec-fetch-site') === 'cross-site' ||
-      (origin && origin !== new URL(request.url).origin)
+      (origin && origin !== new URL(request.url).origin && origin !== publicOrigin)
     ) {
       return respond(403)
     }
@@ -139,7 +140,7 @@ export function createSubmissionHandler(kind, createSender = createMailtrapSende
     const config = readMailConfig(env)
     if (!config) return respond(503)
 
-    if (!allowClient(request.headers.get('CF-Connecting-IP') || 'local')) {
+    if (!allowClient(clientAddress || 'local')) {
       return respond(429, null, { 'Retry-After': '60' })
     }
 
