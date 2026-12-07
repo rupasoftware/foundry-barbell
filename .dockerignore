@@ -7,3 +7,7 @@ node_modules
 dist
 coverage
 *.log
+
+.dev.vars
+.dev.vars.*
+.wrangler/

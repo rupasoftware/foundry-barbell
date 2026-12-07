@@ -133,10 +133,9 @@
     "coach": "Coach",
     "window": "Window",
     "includedWithTier": "Included with tier",
-    "requestReady": "Request ready",
+    "requestReady": "Request received",
     "welcomeToTheFloor": "Welcome to the floor,",
-    "localPreviewFor": "Local preview for",
-    "editRequest": "Edit request",
+    "editRequest": "Edit and resend",
     "membershipPlan": "Membership plan",
     "trainingTrack": "Training track",
     "preferredCoach": "Preferred coach",
@@ -147,8 +146,9 @@
     "phone": "Phone",
     "trainingGoalsNotes": "Training goals & notes",
     "tellUsYourCurrentLifts": "Tell us your current lifts, injuries, or scheduling preferences…",
-    "demoPreviewDetailsStayOn": "Demo preview. Details stay on this page.",
-    "reserveMySpot": "Reserve my spot"
+    "reserveMySpot": "Reserve my spot",
+    "receivedFor": "Request sent for",
+    "contactDetails": "Your contact details are sent to the club so the team can follow up."
   },
   "footer": {
     "theWeeklyDispatch": "The Weekly Dispatch",
@@ -156,7 +156,6 @@
     "newsletterEmail": "Newsletter email",
     "yourEmailAddress": "Your email address…",
     "subscribe": "Subscribe",
-    "subscriptionPreviewSavedOnThis": "Subscription preview saved on this page.",
     "floorHours": "Floor Hours",
     "monFri": "Mon – Fri",
     "saturday": "Saturday",
@@ -168,7 +167,8 @@
     "spaces": "Spaces",
     "club": "Club",
     "contactForm": "Contact form",
-    "builtInIron": "Built in iron."
+    "builtInIron": "Built in iron.",
+    "subscriptionRequestReceived": "Your newsletter request was received."
   },
   "header": {
     "closeMenu": "Close menu",
@@ -208,5 +208,9 @@
     "earlyMorning600Am": "Early Morning (6:00 AM – 9:00 AM)",
     "midday1100Am3": "Midday (11:00 AM – 3:00 PM)",
     "evening400Pm9": "Evening (4:00 PM – 9:00 PM)"
+  },
+  "submission": {
+    "sending": "Sending...",
+    "failed": "We couldn't send your request. Please try again."
   }
 }

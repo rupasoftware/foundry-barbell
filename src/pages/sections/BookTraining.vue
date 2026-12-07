@@ -1,6 +1,7 @@
 <script setup>
 import { computed, nextTick, reactive, shallowRef, useTemplateRef, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
+import { submitForm } from '../../shared/api/submissions'
 import { coaches, hours, plans, tracks } from '../content'
 import SectionIntro from '../../shared/ui/SectionIntro.vue'
 
@@ -21,6 +22,8 @@ const form = reactive({
   notes: '',
 })
 const reference = shallowRef('')
+const submitting = shallowRef(false)
+const failed = shallowRef(false)
 const confirmation = useTemplateRef('confirmation')
 const nameField = useTemplateRef('nameField')
 const plan = computed(() => plans[form.plan])
@@ -32,7 +35,7 @@ const firstName = computed(() => form.name.trim().split(/\s+/)[0])
 watch(
   () => props.selection,
   (selection) => {
-    if (!selection) return
+    if (!selection || submitting.value) return
 
     if (selection.plan !== undefined) form.plan = selection.plan
     if (selection.track !== undefined) form.track = selection.track
@@ -41,8 +44,21 @@ watch(
 )
 
 async function reserve() {
-  if (!firstName.value) return
-  reference.value = 'FBC-1984-' + crypto.randomUUID().slice(0, 6).toUpperCase()
+  if (!firstName.value || submitting.value) return
+  submitting.value = true
+  failed.value = false
+
+  try {
+    const result = await submitForm('reservation', form)
+    if (typeof result?.reference !== 'string') throw new Error('Missing reservation reference')
+    reference.value = result.reference
+  } catch {
+    failed.value = true
+    return
+  } finally {
+    submitting.value = false
+  }
+
   await nextTick()
   confirmation.value?.focus({ preventScroll: true })
 }
@@ -101,7 +117,7 @@ async function edit() {
           <span class="badge tone-gold">{{ t('booking.requestReady') }}</span>
           <h3>{{ t('booking.welcomeToTheFloor') }} {{ firstName }}.</h3>
           <p>
-            {{ t('booking.localPreviewFor') }}
+            {{ t('booking.receivedFor') }}
             <strong>{{ plan.name }} (${{ plan.price }} / {{ t('booking.mo') }})</strong> ·
             <strong>{{ t(track) }}</strong> · <strong>{{ coach }}</strong>.
           </p>
@@ -112,11 +128,11 @@ async function edit() {
             </button>
           </div>
         </div>
-        <form v-else class="panel booking-form" @submit.prevent="reserve">
+        <form v-else class="panel booking-form" :aria-busy="submitting" @submit.prevent="reserve">
           <div class="select-fields">
             <label
               >{{ t('booking.membershipPlan')
-              }}<select v-model.number="form.plan">
+              }}<select :disabled="submitting" v-model.number="form.plan">
                 <option
                   v-for="(membership, planIndex) in plans"
                   :key="membership.name"
@@ -128,7 +144,7 @@ async function edit() {
             >
             <label
               >{{ t('booking.trainingTrack')
-              }}<select v-model.number="form.track">
+              }}<select :disabled="submitting" v-model.number="form.track">
                 <option
                   v-for="(trainingTrack, trackIndex) in tracks"
                   :key="trainingTrack.title"
@@ -140,7 +156,7 @@ async function edit() {
             >
             <label
               >{{ t('booking.preferredCoach')
-              }}<select v-model.number="form.coach">
+              }}<select :disabled="submitting" v-model.number="form.coach">
                 <option
                   v-for="(trainer, coachIndex) in coaches"
                   :key="trainer.name"
@@ -152,7 +168,7 @@ async function edit() {
             >
             <label
               >{{ t('booking.preferredWindow')
-              }}<select v-model.number="form.window">
+              }}<select :disabled="submitting" v-model.number="form.window">
                 <option
                   v-for="(timeWindow, windowIndex) in hours"
                   :key="timeWindow"
@@ -169,6 +185,8 @@ async function edit() {
               }}<input
                 ref="nameField"
                 v-model.trim="form.name"
+                :disabled="submitting"
+                maxlength="120"
                 autocomplete="name"
                 required
                 :placeholder="t('booking.yourFullName')"
@@ -177,6 +195,8 @@ async function edit() {
               >{{ t('booking.email')
               }}<input
                 v-model.trim="form.email"
+                :disabled="submitting"
+                maxlength="254"
                 autocomplete="email"
                 type="email"
                 required
@@ -186,6 +206,8 @@ async function edit() {
               >{{ t('booking.phone')
               }}<input
                 v-model.trim="form.phone"
+                :disabled="submitting"
+                maxlength="40"
                 autocomplete="tel"
                 type="tel"
                 placeholder="(000) 000-0000"
@@ -195,14 +217,18 @@ async function edit() {
             >{{ t('booking.trainingGoalsNotes')
             }}<textarea
               v-model="form.notes"
+              :disabled="submitting"
+              maxlength="2000"
               rows="2"
               :placeholder="t('booking.tellUsYourCurrentLifts')"
             ></textarea>
           </label>
+          <p v-if="failed" class="submission-error" role="alert">{{ t('submission.failed') }}</p>
           <div class="form-actions">
-            <small>{{ t('booking.demoPreviewDetailsStayOn') }}</small>
-            <button class="button accent" type="submit">
-              {{ t('booking.reserveMySpot') }} <span aria-hidden="true">↗</span>
+            <small>{{ t('booking.contactDetails') }}</small>
+            <button class="button accent" type="submit" :disabled="submitting">
+              {{ t(submitting ? 'submission.sending' : 'booking.reserveMySpot') }}
+              <span aria-hidden="true">↗</span>
             </button>
           </div>
         </form>

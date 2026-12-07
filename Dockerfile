@@ -7,6 +7,8 @@ RUN npm ci
 COPY index.html vite.config.js ./
 COPY public/ ./public/
 COPY src/ ./src/
+COPY scripts/ ./scripts/
+ARG VITE_SITE_URL
 RUN npm run build
 
 FROM nginxinc/nginx-unprivileged:stable-alpine AS runtime

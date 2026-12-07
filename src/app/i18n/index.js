@@ -6,9 +6,11 @@ import es from './locales/es.json'
 const messages = { en, 'pt-BR': ptBR, es }
 export const supportedLocales = Object.keys(messages)
 
-export const i18n = createI18n({
-  legacy: false,
-  locale: 'pt-BR',
-  fallbackLocale: 'en',
-  messages,
-})
+export function createSiteI18n() {
+  return createI18n({
+    legacy: false,
+    locale: 'pt-BR',
+    fallbackLocale: 'en',
+    messages,
+  })
+}

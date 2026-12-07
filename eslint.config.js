@@ -11,7 +11,11 @@ export default [
     languageOptions: { globals: globals.browser },
   },
   {
-    files: ['*.config.js'],
+    files: ['functions/**/*.js', 'server/**/*.js'],
+    languageOptions: { globals: globals.worker },
+  },
+  {
+    files: ['*.config.js', 'test/integration/**/*.js'],
     languageOptions: { globals: globals.node },
   },
 ]

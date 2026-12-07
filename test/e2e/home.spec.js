@@ -5,8 +5,21 @@ test('renders the desktop landing page and previews a reservation and newsletter
 }) => {
   const errors = []
   page.on('pageerror', (error) => errors.push(error.message))
+  page.on('console', (message) => {
+    if (/hydration|mismatch/i.test(message.text())) errors.push(message.text())
+  })
+  await page.route('**/api/reservation', (route) => {
+    expect(route.request().postDataJSON()).toMatchObject({
+      plan: 0,
+      track: 5,
+      coach: 3,
+      email: 'mateo@example.com',
+    })
+    return route.fulfill({ status: 201, json: { reference: 'FBC-1984-1234ABCD' } })
+  })
+  await page.route('**/api/newsletter', (route) => route.fulfill({ status: 204 }))
   await page.goto('/')
-  await expect(page).toHaveTitle('Foundry Barbell Club')
+  await expect(page).toHaveTitle(/Foundry Barbell Club.*Powerlifting/)
   await page.getByRole('button', { name: 'en', exact: true }).click()
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(
     'Build grit that outlasts the clock.',
@@ -23,11 +36,11 @@ test('renders the desktop landing page and previews a reservation and newsletter
   await expect(page.getByRole('heading', { name: 'Welcome to the floor, Mateo.' })).toBeVisible()
   await expect(page.locator('.confirmation')).toBeFocused()
   await expect(page.getByText(/Ref #FBC-1984-/)).toBeVisible()
-  await page.getByRole('button', { name: 'Edit request' }).click()
+  await page.getByRole('button', { name: 'Edit and resend' }).click()
   await expect(page.getByLabel('Full name')).toHaveValue('Mateo Test')
   await page.getByRole('textbox', { name: 'Newsletter email' }).fill('mateo@example.com')
   await page.getByRole('button', { name: 'Subscribe' }).click()
-  await expect(page.getByRole('status')).toContainText('Subscription preview saved')
+  await expect(page.getByRole('status')).toContainText('Your newsletter request was received')
   expect(errors).toEqual([])
 })
 
@@ -63,4 +76,30 @@ test('opens the mobile menu, changes language, and closes with Escape', async ({
   const pageWidth = await page.locator('body').evaluate((body) => body.scrollWidth)
   expect(pageWidth).toBe(390)
   expect(translationWarnings).toEqual([])
+})
+
+test('keeps the header above anchor destinations on desktop and mobile', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+
+  for (const width of [1280, 390]) {
+    await page.setViewportSize({ width, height: 720 })
+    await page.goto('/')
+    const header = page.getByRole('banner')
+
+    if (width === 390) {
+      await page.getByRole('button', { name: 'Abrir menu' }).click()
+    }
+
+    await header.getByRole('link', { name: 'Planos', exact: true }).click()
+    await expect(page).toHaveURL(/#plans$/)
+    await expect
+      .poll(() => header.evaluate((element) => element.getBoundingClientRect().top))
+      .toBe(0)
+
+    const headerBottom = await header.evaluate((element) => element.getBoundingClientRect().bottom)
+    const sectionTop = await page
+      .locator('#plans')
+      .evaluate((element) => element.getBoundingClientRect().top)
+    expect(sectionTop).toBeGreaterThanOrEqual(headerBottom)
+  }
 })

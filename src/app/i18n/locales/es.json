@@ -131,10 +131,9 @@
     "coach": "Entrenador",
     "window": "Horario",
     "includedWithTier": "Incluido en el plan",
-    "requestReady": "Solicitud lista",
+    "requestReady": "Solicitud recibida",
     "welcomeToTheFloor": "Te damos la bienvenida,",
-    "localPreviewFor": "Vista previa local para",
-    "editRequest": "Editar solicitud",
+    "editRequest": "Editar y reenviar",
     "membershipPlan": "Membresía",
     "trainingTrack": "Ciclo de entrenamiento",
     "preferredCoach": "Entrenador preferido",
@@ -145,8 +144,9 @@
     "phone": "Teléfono",
     "trainingGoalsNotes": "Objetivos y notas",
     "tellUsYourCurrentLifts": "Cuéntanos tus marcas, lesiones u horarios…",
-    "demoPreviewDetailsStayOn": "Demostración. Los datos quedan en esta página.",
-    "reserveMySpot": "Reservar mi plaza"
+    "reserveMySpot": "Reservar mi plaza",
+    "receivedFor": "Solicitud enviada para",
+    "contactDetails": "Tus datos de contacto se envían al club para que el equipo pueda responderte."
   },
   "footer": {
     "theWeeklyDispatch": "El boletín semanal",
@@ -154,7 +154,6 @@
     "newsletterEmail": "Correo del boletín",
     "yourEmailAddress": "Tu correo electrónico…",
     "subscribe": "Suscribirse",
-    "subscriptionPreviewSavedOnThis": "Vista previa de la suscripción registrada en esta página.",
     "floorHours": "Horario del club",
     "monFri": "Lun – Vie",
     "saturday": "Sábado",
@@ -166,7 +165,8 @@
     "spaces": "Espacios",
     "club": "Club",
     "contactForm": "Formulario de contacto",
-    "builtInIron": "Forjado en acero."
+    "builtInIron": "Forjado en acero.",
+    "subscriptionRequestReceived": "Recibimos tu solicitud de suscripción al boletín."
   },
   "header": {
     "closeMenu": "Cerrar menú",
@@ -206,5 +206,9 @@
     "earlyMorning600Am": "Temprano (6 a 9 h)",
     "midday1100Am3": "Mediodía (11 a 15 h)",
     "evening400Pm9": "Tarde (16 a 21 h)"
+  },
+  "submission": {
+    "sending": "Enviando...",
+    "failed": "No pudimos enviar tu solicitud. Inténtalo de nuevo."
   }
 }

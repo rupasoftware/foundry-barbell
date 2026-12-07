@@ -131,10 +131,9 @@
     "coach": "Treinador",
     "window": "Horário",
     "includedWithTier": "Incluso no plano",
-    "requestReady": "Solicitação pronta",
+    "requestReady": "Solicitação recebida",
     "welcomeToTheFloor": "Bem-vindo ao clube,",
-    "localPreviewFor": "Prévia local de",
-    "editRequest": "Editar solicitação",
+    "editRequest": "Editar e reenviar",
     "membershipPlan": "Plano",
     "trainingTrack": "Ciclo de treino",
     "preferredCoach": "Treinador de preferência",
@@ -145,8 +144,9 @@
     "phone": "Telefone",
     "trainingGoalsNotes": "Objetivos e observações",
     "tellUsYourCurrentLifts": "Conte sobre seus treinos, lesões ou horários…",
-    "demoPreviewDetailsStayOn": "Demonstração. Os dados ficam nesta página.",
-    "reserveMySpot": "Reservar minha vaga"
+    "reserveMySpot": "Reservar minha vaga",
+    "receivedFor": "Solicitação enviada para",
+    "contactDetails": "Seus dados de contato são enviados ao clube para que a equipe possa responder."
   },
   "footer": {
     "theWeeklyDispatch": "O boletim semanal",
@@ -154,7 +154,6 @@
     "newsletterEmail": "E-mail do boletim",
     "yourEmailAddress": "Seu endereço de e-mail…",
     "subscribe": "Inscrever-se",
-    "subscriptionPreviewSavedOnThis": "Prévia da inscrição registrada nesta página.",
     "floorHours": "Horários do clube",
     "monFri": "Seg – Sex",
     "saturday": "Sábado",
@@ -166,7 +165,8 @@
     "spaces": "Espaços",
     "club": "Clube",
     "contactForm": "Formulário de contato",
-    "builtInIron": "Forjado em aço."
+    "builtInIron": "Forjado em aço.",
+    "subscriptionRequestReceived": "Seu pedido de inscrição no boletim foi recebido."
   },
   "header": {
     "closeMenu": "Fechar menu",
@@ -206,5 +206,9 @@
     "earlyMorning600Am": "Manhã cedo (6h às 9h)",
     "midday1100Am3": "Meio-dia (11h às 15h)",
     "evening400Pm9": "Fim de tarde (16h às 21h)"
+  },
+  "submission": {
+    "sending": "Enviando...",
+    "failed": "Não foi possível enviar sua solicitação. Tente novamente."
   }
 }

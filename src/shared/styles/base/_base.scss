@@ -209,3 +209,13 @@ select {
     font-size: 14px;
   }
 }
+
+button:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+.submission-error {
+  color: var(--red-dark);
+  margin-top: 8px;
+}
