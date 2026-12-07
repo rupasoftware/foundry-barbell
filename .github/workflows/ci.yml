@@ -2,7 +2,6 @@ name: CI
 
 on:
   push:
-    branches: [main, develop]
   pull_request:
 
 permissions:
@@ -14,47 +13,79 @@ concurrency:
 
 jobs:
   checks:
-    name: Build and test (${{ matrix.os }})
+    name: ${{ matrix.os }} / Node ${{ matrix.node }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 25
     strategy:
       fail-fast: false
       matrix:
         os: [ubuntu-latest, windows-latest]
-    runs-on: ${{ matrix.os }}
+        node: ['24.x']
     env:
       VITE_SITE_URL: https://foundry-barbell.example
     steps:
-      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+      - name: Check out repository
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
         with:
           persist-credentials: false
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+
+      - name: Set up Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
-          node-version: '24'
+          node-version: ${{ matrix.node }}
           cache: npm
-      - run: npm ci
-      - run: npm audit --audit-level=low
-      - run: npm run lint
-      - run: npm run test:unit
-      - run: npm run test:integration
-      - name: Check non-indexable preview build
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Audit dependencies
+        run: npm audit --audit-level=low
+
+      - name: Lint source files
+        run: npm run lint
+
+      - name: Run unit tests
+        run: npm run test:unit
+
+      - name: Run integration tests
+        run: npm run test:integration
+
+      - name: Validate non-indexable preview
         if: runner.os == 'Linux'
         env:
           VITE_SITE_URL: ''
         run: |
           npm run build
           npm run test:quality
-      - run: npm run build
-      - run: npm run test:quality
-      - run: npx playwright install --with-deps chromium
+
+      - name: Build production bundle
+        run: npm run build
+
+      - name: Validate production output
+        run: npm run test:quality
+
+      - name: Install Chromium on Linux
         if: runner.os == 'Linux'
-      - run: npx playwright install chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Install Chromium on Windows
         if: runner.os == 'Windows'
-      - run: npm run test:e2e
-      - uses: actions/upload-artifact@v7
-        if: failure()
+        run: npx playwright install chromium
+
+      - name: Run end-to-end tests against the production build
+        env:
+          PLAYWRIGHT_JUNIT_OUTPUT_FILE: test-results/junit.xml
+        run: npm run test:e2e -- --reporter=list,junit
+
+      - name: Upload Playwright results
+        if: always() && !cancelled() && !env.ACT
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: playwright-results-${{ matrix.os }}
-          path: test-results/
+          name: playwright-${{ matrix.os }}-node-${{ matrix.node }}
+          path: |
+            test-results/
           if-no-files-found: ignore
+          retention-days: 7
 
   codeql:
     name: CodeQL
