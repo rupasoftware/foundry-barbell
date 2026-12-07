@@ -1,8 +1,14 @@
+html {
+  scroll-padding-top: var(--masthead-clearance);
+  --masthead-clearance: 96px;
+}
+
 .masthead {
   background: var(--tan);
   border-bottom: var(--outline);
   padding-block: 12px;
-  position: relative;
+  position: sticky;
+  top: 0;
   z-index: 2;
 }
 .masthead-inner {
@@ -87,6 +93,8 @@
     display: block;
     inset: calc(100% + 9px) 0 auto;
     padding: 18px;
+    max-height: calc(100dvh - var(--masthead-clearance));
+    overflow-y: auto;
     nav {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -121,6 +129,9 @@
 }
 
 @media (max-width: 600px) {
+  html {
+    --masthead-clearance: 84px;
+  }
   .header-bar {
     padding: 7px 9px;
     min-height: 54px;
