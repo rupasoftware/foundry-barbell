@@ -1,12 +1,11 @@
 <!--
 Sync Impact Report
-Version: unratified scaffold → 1.0.0
-Principles established: Multilingual and Accessible Experience, Static Delivery and SEO,
-  Safe Submissions, Clear Architecture and Stable Contracts, and Verification at the Right Layer.
-Sections added: Build and Deployment, Change Review, and Governance.
-Sections removed: none. The scaffold examples and placeholders were replaced.
-Template alignment: the existing Constitution Check and independent acceptance test sections
-  in the plan, specification, and task templates support these principles.
+Version: 1.0.0 → 1.1.0
+Existing principles modified: none.
+Principle added: VI. English for Spec Kit Artifacts.
+Sections added or removed: none.
+Dependent artifacts: existing Spec Kit documents translated in place.
+Template alignment: the existing templates are already in English.
 Follow-up TODOs: none.
 -->
 
@@ -59,6 +58,17 @@ Follow-up TODOs: none.
 - Reviews must record the relevant checks and their results. Changes affecting the production
   build or a visitor journey must be verified against production output before merge.
 
+### VI. English for Spec Kit Artifacts
+
+- Spec Kit must generate and maintain every project artifact in English, regardless of the
+  language used in user instructions. This applies to specifications, plans, tasks, research,
+  checklists, the constitution, and other Spec Kit design and validation documents.
+- Translate existing non-English Spec Kit artifacts into English while preserving their meaning,
+  structure, and requirements. Use English when revising them and recording implementation
+  progress.
+- This rule applies exclusively to Spec Kit artifacts. Application source code, external
+  documentation, website content, and communication language remain outside its scope.
+
 ## Build and Deployment
 
 - Changes must preserve the documented local development, production build, preview, and Docker
@@ -87,4 +97,4 @@ Follow-up TODOs: none.
   rule. A minor version adds a rule or materially expands guidance. A patch clarifies wording
   while preserving obligations.
 
-**Version**: 1.0.0 | **Ratified**: 2026-12-07 | **Last Amended**: 2026-12-07
+**Version**: 1.1.0 | **Ratified**: 2026-12-07 | **Last Amended**: 2026-12-07
