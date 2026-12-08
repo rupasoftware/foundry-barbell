@@ -1,4 +1,4 @@
-FROM node:24-bookworm-slim AS frontend
+FROM node:26-bookworm-slim AS frontend
 WORKDIR /build
 
 COPY package.json package-lock.json ./
@@ -13,7 +13,7 @@ ARG VITE_SITE_URL
 ARG VITE_SITE_INDEXABLE
 RUN npm run build
 
-FROM node:24-bookworm-slim AS submission-api
+FROM node:26-bookworm-slim AS submission-api
 WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci --omit=dev
