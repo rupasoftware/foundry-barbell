@@ -72,6 +72,22 @@ test('Node reservations use the Mailtrap adapter and return a server-generated r
   assert.ok(message.text.includes('Foundry Private'))
   assert.ok(message.text.includes('Hipertrofia clássica'))
   assert.ok(message.text.includes('Clara Lindqvist'))
+  assert.ok(message.html.includes(reference))
+  assert.ok(message.html.includes('Hipertrofia clássica'))
+  const [logo] = message.attachments
+  assert.equal(logo.disposition, 'inline')
+  assert.equal(logo.type, 'image/png')
+  assert.ok(message.html.includes(`src="cid:${logo.content_id}"`))
+})
+
+test('reservation emails escape submitted markup in HTML and keep it as plain text', async (t) => {
+  const { post, deliveries } = await createRuntime(t)
+  const notes = '<img src=x onerror=alert(1)>\nSegunda linha'
+  assert.equal((await post('reservation', { ...reservation, notes })).status, 201)
+  const [{ html, text }] = deliveries
+  assert.ok(text.includes(notes))
+  assert.ok(html.includes('&lt;img src=x onerror=alert(1)&gt;<br>Segunda linha'))
+  assert.doesNotMatch(html, /<img src=x/)
 })
 
 test('newsletter requests go to the team with the visitor as reply-to', async (t) => {
@@ -82,6 +98,8 @@ test('newsletter requests go to the team with the visitor as reply-to', async (t
   assert.equal(deliveries.length, 1)
   assert.deepEqual(deliveries[0].to, [{ email: env.CONTACT_EMAIL_TO }])
   assert.equal(deliveries[0].reply_to.email, reservation.email)
+  assert.ok(deliveries[0].html.includes(reservation.email))
+  assert.ok(deliveries[0].text.includes(reservation.email))
 })
 
 test('invalid choices, large payloads, wrong methods, and cross-origin requests never send mail', async (t) => {

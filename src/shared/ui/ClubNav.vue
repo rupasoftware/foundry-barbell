@@ -2,7 +2,10 @@
 import { useI18n } from 'vue-i18n'
 import { navigation } from '../../app/config/navigation'
 
-defineProps({ label: { type: String, required: true } })
+defineProps({
+  label: { type: String, required: true },
+  currentSection: { type: String, default: '' },
+})
 defineEmits(['navigate'])
 
 const { t } = useI18n({ useScope: 'global' })
@@ -14,6 +17,7 @@ const { t } = useI18n({ useScope: 'global' })
       v-for="{ id, label: linkLabel } in navigation"
       :key="id"
       :href="'#' + id"
+      :aria-current="id === currentSection ? 'location' : undefined"
       @click="$emit('navigate')"
     >
       {{ t(linkLabel) }}

@@ -1,5 +1,5 @@
 <script setup>
-import { shallowRef } from 'vue'
+import { onMounted, onUnmounted, shallowRef } from 'vue'
 import { useI18n } from 'vue-i18n'
 import ClubMark from '../../../shared/ui/ClubMark.vue'
 import SectionIntro from '../../../shared/ui/SectionIntro.vue'
@@ -8,6 +8,28 @@ import { clubStats, coaches, plans, spaces, testimonials, tracks, values } from 
 
 const { locale, t } = useI18n({ useScope: 'global' })
 const selection = shallowRef(null)
+let revealObserver
+
+onMounted(() => {
+  if (!('IntersectionObserver' in window)) return
+
+  revealObserver = new IntersectionObserver((entries, observer) => {
+    for (const { isIntersecting, target } of entries) {
+      if (!isIntersecting) continue
+
+      target.classList.add('scroll-revealed')
+      observer.unobserve(target)
+    }
+  })
+
+  for (const element of document.querySelectorAll('[data-scroll-reveal]')) {
+    if (element.getBoundingClientRect().top >= window.innerHeight) {
+      revealObserver.observe(element)
+    }
+  }
+})
+
+onUnmounted(() => revealObserver?.disconnect())
 </script>
 
 <template>
@@ -44,6 +66,7 @@ const selection = shallowRef(null)
   <section id="spaces" class="section">
     <div class="wrap">
       <SectionIntro
+        data-scroll-reveal
         :label="t('spaces.clubFloor')"
         :title="t('spaces.insideTheFoundryFloor')"
         :description="t('spaces.sixPrecisionBuiltTrainingZones')"
@@ -53,6 +76,7 @@ const selection = shallowRef(null)
           v-for="{ number, icon, tone, title, description, badgeTone } in spaces"
           :key="number"
           class="panel space-card"
+          data-scroll-reveal
           :class="['space-' + number, 'tone-' + tone, { 'space-wide': description }]"
         >
           <span class="material-icons space-icon" aria-hidden="true">{{ icon }}</span>
@@ -71,6 +95,7 @@ const selection = shallowRef(null)
   <section id="tracks" class="section tan-section">
     <div class="wrap">
       <SectionIntro
+        data-scroll-reveal
         :label="t('tracks.trainingTracks')"
         :title="t('tracks.structuredCyclesRealGains')"
         :description="t('tracks.sixFocusedBlocksDesignedTo')"
@@ -82,6 +107,7 @@ const selection = shallowRef(null)
           ) in tracks"
           :key="title"
           class="panel track-card"
+          data-scroll-reveal
         >
           <div class="track-symbol">
             <span class="material-icons medallion" :class="'tone-' + tone" aria-hidden="true">{{
@@ -110,13 +136,14 @@ const selection = shallowRef(null)
   <section id="philosophy" class="section">
     <div class="wrap">
       <SectionIntro
+        data-scroll-reveal
         tone="gold"
         :label="t('philosophy.theFoundryWay')"
         :title="t('philosophy.builtForLiftersWhoShow')"
         :description="t('philosophy.weTrainAthletesTeachersAnd')"
       />
       <div class="philosophy-grid">
-        <article class="panel guild-card tone-teal">
+        <article class="panel guild-card tone-teal" data-scroll-reveal>
           <span class="badge tone-gold">{{ t('philosophy.clubCharter') }}</span>
           <ClubMark />
           <h3>{{ t('philosophy.aGuildNotAFranchise') }}</h3>
@@ -127,6 +154,7 @@ const selection = shallowRef(null)
             v-for="{ icon, tone, title, description } in values"
             :key="title"
             class="panel value-card"
+            data-scroll-reveal
           >
             <span class="material-icons icon-tile" :class="'tone-' + tone" aria-hidden="true">{{
               icon
@@ -142,12 +170,18 @@ const selection = shallowRef(null)
   <section id="members" class="section tan-section">
     <div class="wrap">
       <SectionIntro
+        data-scroll-reveal
         tone="gold"
         :label="t('members.memberNotes')"
         :title="t('members.wordsFromTheFloor')"
       />
       <div class="members-grid">
-        <figure v-for="{ name, label, quote } in testimonials" :key="name" class="panel quote-card">
+        <figure
+          v-for="{ name, label, quote } in testimonials"
+          :key="name"
+          class="panel quote-card"
+          data-scroll-reveal
+        >
           <blockquote>{{ t(quote) }}</blockquote>
           <figcaption>
             <strong>{{ name }}</strong><span class="eyebrow">{{ t(label) }}</span>
@@ -160,6 +194,7 @@ const selection = shallowRef(null)
   <section id="coaches" class="section">
     <div class="wrap">
       <SectionIntro
+        data-scroll-reveal
         tone="red"
         :label="t('coaches.coachingStaff')"
         :title="t('coaches.ledByLiftersWhoWalk')"
@@ -170,6 +205,7 @@ const selection = shallowRef(null)
           v-for="{ name, icon, tone, credential, title, description, trackIcon } in coaches"
           :key="name"
           class="panel coach-card"
+          data-scroll-reveal
         >
           <div class="coach-symbol">
             <span class="material-icons medallion" :class="'tone-' + tone" aria-hidden="true">{{
@@ -199,7 +235,12 @@ const selection = shallowRef(null)
 
   <div class="stats-strip tan-section">
     <div class="wrap stats-grid">
-      <div v-for="{ value, valueKey, label } in clubStats" :key="label" class="panel stat">
+      <div
+        v-for="{ value, valueKey, label } in clubStats"
+        :key="label"
+        class="panel stat"
+        data-scroll-reveal
+      >
         <strong>{{ valueKey ? t(valueKey) : value }}</strong><span>{{ t(label) }}</span>
       </div>
     </div>
@@ -208,6 +249,7 @@ const selection = shallowRef(null)
   <section id="plans" class="section tan-section plans-section">
     <div class="wrap">
       <SectionIntro
+        data-scroll-reveal
         tone="gold"
         :label="t('plans.clubDues')"
         :title="t('plans.simpleDuesHonestIron')"
@@ -218,6 +260,7 @@ const selection = shallowRef(null)
           v-for="(plan, planIndex) in plans"
           :key="plan.name"
           class="panel plan-card"
+          data-scroll-reveal
           :class="{ 'popular-plan': plan.featured }"
         >
           <span v-if="plan.featured" class="badge tone-red popular-badge">{{

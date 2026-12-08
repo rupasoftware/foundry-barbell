@@ -11,6 +11,7 @@
     "test:e2e": "playwright test",
     "test:unit": "node --test \"test/unit/**/*.test.js\"",
     "test:quality": "node --test \"test/quality/**/*.test.js\"",
+    "test:email": "node --test test/quality/email/compatibility.test.js",
     "test:integration": "node --test test/integration/submissions.test.js"
   },
   "dependencies": {
@@ -23,6 +24,7 @@
     "vue-i18n": "^11.4.26"
   },
   "devDependencies": {
+    "@emailens/engine": "0.19.3",
     "@eslint/js": "10.0.1",
     "@playwright/test": "1.65.1",
     "@vitejs/plugin-vue": "^6.0.8",

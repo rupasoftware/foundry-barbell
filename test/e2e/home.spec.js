@@ -1,5 +1,38 @@
 import { expect, test } from '@playwright/test'
 
+for (const reducedMotion of ['no-preference', 'reduce']) {
+  test(`reveals cards once on scroll with motion preference ${reducedMotion}`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion })
+    await page.goto('/')
+
+    const card = page.locator('#tracks .track-card').first()
+    await expect(card).not.toBeInViewport()
+    await card.evaluate((element) => {
+      element.dataset.revealCount = '0'
+      element.addEventListener('animationend', ({ animationName }) => {
+        if (animationName === 'scroll-reveal') {
+          element.dataset.revealCount = String(Number(element.dataset.revealCount) + 1)
+        }
+      })
+    })
+
+    await card.scrollIntoViewIfNeeded()
+    await expect(card).toHaveClass(/scroll-revealed/)
+
+    if (reducedMotion === 'reduce') {
+      await expect(card).toHaveCSS('animation-name', 'none')
+      return
+    }
+
+    await expect(card).toHaveAttribute('data-reveal-count', '1')
+    await page.locator('#club').scrollIntoViewIfNeeded()
+    await expect(card).not.toBeInViewport()
+    await card.scrollIntoViewIfNeeded()
+    await expect(card).toBeInViewport()
+    expect(await card.evaluate((element) => element.getAnimations().length)).toBe(0)
+  })
+}
+
 test('renders the desktop landing page and previews a reservation and newsletter signup', async ({
   page,
 }) => {
@@ -90,6 +123,10 @@ test('keeps the header above anchor destinations on desktop and mobile', async (
       await page.getByRole('button', { name: 'Abrir menu' }).click()
     }
 
+    await expect(header.getByRole('link', { name: 'Clube', exact: true })).toHaveAttribute(
+      'aria-current',
+      'location',
+    )
     await header.getByRole('link', { name: 'Planos', exact: true }).click()
     await expect(page).toHaveURL(/#plans$/)
     await expect
@@ -101,5 +138,13 @@ test('keeps the header above anchor destinations on desktop and mobile', async (
       .locator('#plans')
       .evaluate((element) => element.getBoundingClientRect().top)
     expect(sectionTop).toBeGreaterThanOrEqual(headerBottom)
+
+    if (width === 390) {
+      await page.getByRole('button', { name: 'Abrir menu' }).click()
+    }
+    await expect(header.getByRole('link', { name: 'Planos', exact: true })).toHaveAttribute(
+      'aria-current',
+      'location',
+    )
   }
 })

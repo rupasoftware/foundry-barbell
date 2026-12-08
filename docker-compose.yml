@@ -1,17 +1,25 @@
 services:
   app:
     depends_on:
-      - submission-api
+      submission-api:
+        condition: service_healthy
     build:
       context: .
       args:
         VITE_SITE_URL: ${VITE_SITE_URL:-}
+        VITE_SITE_INDEXABLE: ${VITE_SITE_INDEXABLE:-}
     ports:
       - "127.0.0.1:${HOST_PORT:-8080}:8080"
   submission-api:
     build:
       context: .
       target: submission-api
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/api/reservation').then(r => { process.exitCode = Number(r.status !== 405) }).catch(() => { process.exitCode = 1 })"]
+      interval: 2s
+      timeout: 3s
+      retries: 5
+      start_period: 5s
     environment:
       SUBMISSIONS_TRUST_PROXY: "1"
       SUBMISSIONS_PUBLIC_ORIGIN: ${VITE_SITE_URL:-}

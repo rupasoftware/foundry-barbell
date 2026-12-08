@@ -30,13 +30,26 @@ html {
   gap: clamp(10px, 1.7vw, 28px);
   color: var(--red-dark);
   font-size: 11px;
-  a:first-child {
-    color: var(--ink);
+  a {
+    position: relative;
+    isolation: isolate;
+  }
+  a[aria-current='location']::before {
+    content: '';
+    position: absolute;
+    inset: -5px -6px;
+    z-index: -1;
+    background: var(--gold);
+    border: var(--outline);
+    box-shadow: var(--small-shadow);
   }
   a:hover {
     text-decoration: underline;
     text-underline-offset: 4px;
   }
+}
+.masthead nav a[aria-current='location'] {
+  color: var(--ink);
 }
 .header-actions {
   display: flex;
@@ -107,8 +120,9 @@ html {
       padding: 9px 12px;
       min-height: 42px;
     }
-    nav a:first-child {
-      color: var(--ink);
+    nav a[aria-current='location'] {
+      background: var(--gold);
+      box-shadow: var(--small-shadow);
     }
     nav a:last-child {
       grid-column: 1 / -1;

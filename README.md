@@ -40,7 +40,11 @@ Vite prints the local URL. If PowerShell blocks `npm.ps1`, use `npm.cmd`.
 
 ## Configuration
 
-Set `VITE_SITE_URL` to the public HTTPS origin. See [the environment example](.env.example) for Mailtrap settings. Vite reads `.env.local`. Docker Compose reads the environment or `.env`. Sandbox mode uses the configured inbox. Sending mode requires a verified sender.
+Set `VITE_SITE_URL` to the public HTTPS origin to generate the canonical URL, social preview and sitemap. Set `VITE_SITE_INDEXABLE=false` for a preview with its own HTTPS origin. The preview keeps its share metadata and sends `noindex` without publishing a sitemap.
+
+See [the environment example](.env.example) for Mailtrap settings. Vite reads `.env.local`. Docker Compose reads the environment or `.env`. Sandbox mode uses the configured inbox. Sending mode requires a verified sender.
+
+To audit an indexable build in Lighthouse, build with `VITE_SITE_URL` set to an HTTPS origin and `VITE_SITE_INDEXABLE=true`, then run `npm run preview`. A build without the origin deliberately has `noindex` and fails Lighthouse's indexing check.
 
 ## Build and Deployment
 
@@ -63,7 +67,7 @@ npx playwright install chromium
 npm run test:e2e
 ```
 
-For local CI, use `act push -j checks` or `act pull_request -j checks` with Docker running. [The act configuration](.actrc) selects the runner image.
+For local CI with Docker running, use `act push -j checks --matrix os:ubuntu-latest` to run the Linux job and `act push -j codeql` to run the security job. [The act configuration](.actrc) selects the runner image. On Windows, run the checks above directly. Set `CI=1` in the test environment to run Playwright against the production build.
 
 ## License
 

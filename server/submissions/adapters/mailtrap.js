@@ -20,13 +20,15 @@ export function readMailConfig(env) {
 export function createMailtrapSender(config, Client = MailtrapClient) {
   const client = new Client(config.options)
 
-  return async ({ replyTo, subject, text }) => {
+  return async ({ replyTo, subject, text, html, attachments }) => {
     const result = await client.send({
       from: { email: config.from, name: 'Foundry Barbell Club' },
       to: [{ email: config.to }],
       reply_to: { email: replyTo },
       subject,
       text,
+      html,
+      attachments,
     })
 
     return result.success === true

@@ -1,6 +1,6 @@
 import { coaches, hours, plans, tracks } from '../../src/domains/home/data/content.js'
-import messages from '../../src/app/i18n/locales/pt-BR.json' with { type: 'json' }
 import { createMailtrapSender, readMailConfig } from './adapters/mailtrap.js'
+import { bookingMessage, newsletterMessage } from './email.js'
 
 const maxBodyBytes = 8192
 const rateWindowMs = 60_000
@@ -72,29 +72,6 @@ function parseSubmission(kind, payload) {
   }
 }
 
-function bookingMessage(submission, reference) {
-  const { name, email, phone, notes, plan, track, coach, window } = submission
-  const planName = plans[plan].name
-  const trackName = messages.tracks[tracks[track].title.split('.')[1]]
-  const timeWindow = messages.hours[hours[window].split('.')[1]]
-
-  return {
-    replyTo: email,
-    subject: 'Foundry Barbell | Solicitação de reserva ' + reference,
-    text: [
-      'Referência: ' + reference,
-      'Nome: ' + name,
-      'E-mail: ' + email,
-      'Telefone: ' + (phone || 'Não informado'),
-      'Plano: ' + planName,
-      'Ciclo: ' + trackName,
-      'Treinador: ' + coaches[coach].name,
-      'Horário: ' + timeWindow,
-      'Observações: ' + (notes || 'Nenhuma'),
-    ].join('\n'),
-  }
-}
-
 export function createSubmissionHandler(kind, createSender = createMailtrapSender) {
   const clients = new Map()
 
@@ -146,13 +123,7 @@ export function createSubmissionHandler(kind, createSender = createMailtrapSende
 
     const reference =
       kind === 'reservation' ? 'FBC-1984-' + crypto.randomUUID().slice(0, 8).toUpperCase() : null
-    const message = reference
-      ? bookingMessage(submission, reference)
-      : {
-          replyTo: submission.email,
-          subject: 'Foundry Barbell | Solicitação de inscrição na newsletter',
-          text: 'Interesse em receber o boletim semanal: ' + submission.email,
-        }
+    const message = reference ? bookingMessage(submission, reference) : newsletterMessage(submission)
 
     try {
       const sent = await createSender(config)(message)

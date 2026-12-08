@@ -74,6 +74,7 @@ async function edit() {
   <section id="booking" class="section">
     <div class="wrap">
       <SectionIntro
+        data-scroll-reveal
         tone="red"
         :label="t('booking.joinTheGuild')"
         :title="t('booking.lockInYourTrainingPlan')"

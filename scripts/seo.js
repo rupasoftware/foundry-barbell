@@ -22,37 +22,61 @@ export function publicationOrigin(siteUrl) {
   return url.origin
 }
 
-export function createSeoFiles(html, origin) {
+export function sitePublication({ VITE_SITE_URL, VITE_SITE_INDEXABLE }) {
+  const origin = publicationOrigin(VITE_SITE_URL)
+  const setting = VITE_SITE_INDEXABLE?.trim()
+
+  if (setting && setting !== 'true' && setting !== 'false') {
+    throw new Error('VITE_SITE_INDEXABLE must be true or false')
+  }
+  if (setting === 'true' && !origin) {
+    throw new Error('VITE_SITE_URL is required when VITE_SITE_INDEXABLE is true')
+  }
+
+  return { origin, indexable: Boolean(origin && setting !== 'false') }
+}
+
+export function createSeoFiles(html, { origin, indexable }) {
   const title = html.match(/<title>([^<]+)<\/title>/)[1]
   const description = html.match(/<meta name="description" content="([^"]+)"/)[1]
   const canonical = origin ? origin + '/' : null
 
   const tags = [
-    `<meta name="robots" content="${canonical ? 'index, follow' : 'noindex, follow'}">`,
+    `<meta name="robots" content="${indexable ? 'index, follow' : 'noindex, follow'}">`,
     '<meta property="og:type" content="website">',
     '<meta property="og:locale" content="pt_BR">',
     '<meta property="og:site_name" content="Foundry Barbell Club">',
     `<meta property="og:title" content="${title}">`,
     `<meta property="og:description" content="${description}">`,
-    '<meta name="twitter:card" content="summary">',
+    `<meta name="twitter:card" content="${canonical ? 'summary_large_image' : 'summary'}">`,
     `<meta name="twitter:title" content="${title}">`,
     `<meta name="twitter:description" content="${description}">`,
   ]
 
   if (canonical) {
     const url = escapeHtml(canonical)
+    const image = escapeHtml(new URL('/social-card.jpg', canonical).href)
+    const imageAlt = 'Símbolo do Foundry Barbell Club ao lado do slogan Forje fibra que resiste ao tempo.'
     const schema = {
       '@context': 'https://schema.org',
       '@type': 'WebSite',
       name: 'Foundry Barbell Club',
       url: canonical,
+      description,
       inLanguage: 'pt-BR',
     }
 
     tags.push(
       `<link rel="canonical" href="${url}">`,
       `<meta property="og:url" content="${url}">`,
-      `<script type="application/ld+json">${JSON.stringify(schema)}</script>`,
+      `<meta property="og:image" content="${image}">`,
+      '<meta property="og:image:type" content="image/jpeg">',
+      '<meta property="og:image:width" content="1200">',
+      '<meta property="og:image:height" content="630">',
+      `<meta property="og:image:alt" content="${imageAlt}">`,
+      `<meta name="twitter:image" content="${image}">`,
+      `<meta name="twitter:image:alt" content="${imageAlt}">`,
+      `<script type="application/ld+json">${JSON.stringify(schema).replaceAll('<', '\\u003c')}</script>`,
     )
   }
 
@@ -63,12 +87,8 @@ export function createSeoFiles(html, origin) {
       `  ${tags.join('\n    ')}
   </head>`,
     ),
-    robots: canonical
-      ? robots +
-        `Sitemap: ${canonical}sitemap.xml
-`
-      : robots,
-    sitemap: canonical
+    robots: indexable ? robots + `Sitemap: ${canonical}sitemap.xml\n` : robots,
+    sitemap: indexable
       ? `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>${escapeHtml(canonical)}</loc></url></urlset>
 `

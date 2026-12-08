@@ -1,11 +1,37 @@
+@property --hero-background-angle {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: -8deg;
+}
+
 .hero {
   border-bottom: var(--outline);
   background: repeating-conic-gradient(
-    from -8deg at 62% 47%,
+    from var(--hero-background-angle, -8deg) at 62% 47%,
     #e9dfc8 0deg 10deg,
     var(--cream) 10deg 20deg
   );
 }
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .hero {
+    animation: hero-background-spin 36s linear infinite paused;
+  }
+
+  .hero:hover {
+    animation-play-state: running;
+  }
+}
+
+@keyframes hero-background-spin {
+  from {
+    --hero-background-angle: -8deg;
+  }
+  to {
+    --hero-background-angle: 352deg;
+  }
+}
+
 .hero-grid {
   display: grid;
   grid-template-columns: 0.78fr 1.22fr;
@@ -673,6 +699,31 @@ textarea {
     font-size: 16px;
   }
 }
+@media (prefers-reduced-motion: no-preference) {
+  .scroll-revealed {
+    animation: scroll-reveal 450ms ease-out;
+  }
+
+  .scroll-revealed:has(a, button, input, select, textarea) {
+    --scroll-reveal-distance: 0px;
+  }
+
+  .scroll-revealed:focus-within {
+    opacity: 1 !important;
+  }
+
+  @keyframes scroll-reveal {
+    from {
+      opacity: 0;
+      translate: 0 var(--scroll-reveal-distance, 16px);
+    }
+    to {
+      opacity: 1;
+      translate: 0 0;
+    }
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
