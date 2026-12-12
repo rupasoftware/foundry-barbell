@@ -7,12 +7,1008 @@
       name="description"
       content="Conheça o Foundry Barbell Club, com ciclos orientados de powerlifting, condicionamento e mobilidade. Compare os planos e escolha seu treino."
     />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <meta name="theme-color" content="#f3ecdc" />
     <title>Foundry Barbell Club | Treino de força e Powerlifting</title>
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link
+      rel="preload"
+      href="./assets/oswald-latin-700-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="./assets/lora-latin-500-italic.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="./assets/material-icons.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="./styles.css" />
+    <script type="module" src="./main.js"></script>
   </head>
   <body>
-    <div id="app"></div>
-    <script type="module" src="/src/main.js"></script>
+    <a class="button skip-link" href="#content">Ir para o conteúdo</a>
+    <header class="masthead">
+      <div class="wrap masthead-inner">
+        <div class="header-bar panel">
+          <a class="wordmark" href="#club">
+            <span class="foundry-mark" aria-hidden="true">
+              <span class="material-icons">fitness_center</span>
+            </span>
+            <span>
+              Foundry Barbell
+              <small>Est. 1984</small>
+            </span>
+          </a>
+          <details class="mobile-navigation">
+            <summary class="menu-toggle button" aria-label="Menu">
+              <span class="material-icons menu-open" aria-hidden="true">
+                menu
+              </span>
+              <span class="material-icons menu-close" aria-hidden="true">
+                close
+              </span>
+            </summary>
+            <div class="mobile-menu panel">
+              <nav aria-label="Navegação principal">
+                <a href="#club" aria-current="location">Clube</a>
+                <a href="#spaces">Espaços</a>
+                <a href="#tracks">Ciclos</a>
+                <a href="#philosophy">Filosofia</a>
+                <a href="#members">Membros</a>
+                <a href="#coaches">Treinadores</a>
+                <a href="#plans">Planos</a>
+              </nav>
+              <div class="mobile-language">
+                <strong>Idioma</strong>
+                <nav class="language-switch" aria-label="Idioma">
+                  <a
+                    href="./index.html"
+                    hreflang="pt-BR"
+                    lang="pt-BR"
+                    aria-label="PT — Português"
+                    aria-current="page"
+                  >
+                    pt
+                  </a>
+                  <a
+                    href="./en.html"
+                    hreflang="en"
+                    lang="en"
+                    aria-label="EN — English"
+                  >
+                    en
+                  </a>
+                  <a
+                    href="./es.html"
+                    hreflang="es"
+                    lang="es"
+                    aria-label="ES — Español"
+                  >
+                    es
+                  </a>
+                </nav>
+              </div>
+              <a class="button primary" href="#booking">Simular treino</a>
+            </div>
+          </details>
+          <nav aria-label="Navegação principal" class="desktop-nav">
+            <a href="#club" aria-current="location">Clube</a>
+            <a href="#spaces">Espaços</a>
+            <a href="#tracks">Ciclos</a>
+            <a href="#philosophy">Filosofia</a>
+            <a href="#members">Membros</a>
+            <a href="#coaches">Treinadores</a>
+            <a href="#plans">Planos</a>
+          </nav>
+          <div class="header-actions">
+            <nav class="language-switch" aria-label="Idioma">
+              <a
+                href="./index.html"
+                hreflang="pt-BR"
+                lang="pt-BR"
+                aria-label="PT — Português"
+                aria-current="page"
+              >
+                pt
+              </a>
+              <a
+                href="./en.html"
+                hreflang="en"
+                lang="en"
+                aria-label="EN — English"
+              >
+                en
+              </a>
+              <a
+                href="./es.html"
+                hreflang="es"
+                lang="es"
+                aria-label="ES — Español"
+              >
+                es
+              </a>
+            </nav>
+            <a class="button primary" href="#booking">Simular treino</a>
+          </div>
+        </div>
+      </div>
+    </header>
+    <main id="content" tabindex="-1">
+      <section id="club" class="hero" tabindex="-1">
+        <div class="wrap hero-grid">
+          <div class="hero-brand panel">
+            <span class="foundry-mark" aria-hidden="true">
+              <span class="material-icons">fitness_center</span>
+            </span>
+            <span class="badge tone-teal">Desde 1984</span>
+            <strong>Foundry Barbell Club</strong>
+            <em>Força · Condicionamento · Mobilidade</em>
+          </div>
+          <div class="hero-content">
+            <span class="badge tone-gold">
+              <span class="material-icons" aria-hidden="true">
+                military_tech
+              </span>
+              Clube independente de força · Desde 1984
+            </span>
+            <h1 class="display">Forje fibra que resiste ao tempo.</h1>
+            <p>
+              Sem truques ou distrações. Aço calibrado, disciplina clássica e
+              orientação forjada em quatro décadas de treino competitivo.
+            </p>
+            <div class="hero-actions">
+              <a class="button primary" href="#booking">Simular treino</a>
+              <a class="button" href="#tracks">
+                <span class="material-icons" aria-hidden="true">
+                  play_circle_outline
+                </span>
+                Ver ciclos
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="spaces" class="section" tabindex="-1">
+        <div class="wrap">
+          <div class="section-intro">
+            <span class="tone-teal badge">Espaços do clube</span>
+            <h2 class="display">Por dentro do clube.</h2>
+            <p>
+              Seis áreas de treino no nosso galpão de tijolos restaurado dos
+              anos 1920.
+            </p>
+          </div>
+          <div class="spaces-grid">
+            <article class="space-01 tone-teal panel space-card">
+              <span class="material-icons space-icon" aria-hidden="true">
+                directions_bike
+              </span>
+              <div>
+                <span class="tone-gold badge">Área 01</span>
+                <h3>Área de trenó e ergômetros</h3>
+              </div>
+            </article>
+            <article class="space-02 tone-paper space-wide panel space-card">
+              <span class="material-icons space-icon" aria-hidden="true">
+                fitness_center
+              </span>
+              <div>
+                <span class="tone-gold badge">Área 02</span>
+                <h3>Salão principal de força</h3>
+                <p>Racks, plataformas e anilhas calibradas em quilos.</p>
+              </div>
+            </article>
+            <article class="space-03 tone-tan space-wide panel space-card">
+              <span class="material-icons space-icon" aria-hidden="true">
+                sports_handball
+              </span>
+              <div>
+                <span class="tone-teal badge">Área 03</span>
+                <h3>Área de cargas irregulares</h3>
+                <p>Carregadas, sacos de areia e intervalos de potência.</p>
+              </div>
+            </article>
+            <article class="space-04 tone-red panel space-card">
+              <span class="material-icons space-icon" aria-hidden="true">
+                directions_run
+              </span>
+              <div>
+                <span class="tone-paper badge">Área 04</span>
+                <h3>Corredor de grama e sacos</h3>
+              </div>
+            </article>
+            <article class="space-05 tone-paper panel space-card">
+              <span class="material-icons space-icon" aria-hidden="true">
+                ac_unit
+              </span>
+              <div>
+                <span class="tone-gold badge">Área 05</span>
+                <h3>Banheiras frias e vapor</h3>
+              </div>
+            </article>
+            <article class="space-06 tone-paper space-wide panel space-card">
+              <span class="material-icons space-icon" aria-hidden="true">
+                sports_mma
+              </span>
+              <div>
+                <span class="tone-red badge">Área 06</span>
+                <h3>Ringue de 18 pés</h3>
+                <p>Piso de lona, sacos pesados e rounds cronometrados.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+      <section id="tracks" class="section tan-section" tabindex="-1">
+        <div class="wrap">
+          <div class="section-intro">
+            <span class="tone-teal badge">Ciclos de treino</span>
+            <h2 class="display">Ciclos estruturados. Ganhos reais.</h2>
+            <p>
+              Seis blocos para desenvolver força, capacidade de trabalho e
+              articulações resistentes.
+            </p>
+          </div>
+          <div class="tracks-grid">
+            <article class="panel track-card">
+              <div class="track-symbol">
+                <span
+                  class="tone-red material-icons medallion"
+                  aria-hidden="true"
+                >
+                  fitness_center
+                </span>
+                <div class="track-badges">
+                  <span class="tone-red badge">Força</span>
+                  <span class="badge tone-paper">12 sem</span>
+                </div>
+              </div>
+              <div>
+                <span class="eyebrow">Barra</span>
+                <h3>Fundamentos de powerlifting</h3>
+                <p>
+                  Progressões de agachamento, supino e terra com foco na
+                  técnica.
+                </p>
+                <a class="text-link" href="#booking" data-track="0">
+                  Escolher ciclo
+                  <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </article>
+            <article class="panel track-card">
+              <div class="track-symbol">
+                <span
+                  class="tone-teal material-icons medallion"
+                  aria-hidden="true"
+                >
+                  directions_run
+                </span>
+                <div class="track-badges">
+                  <span class="tone-teal badge">Motor</span>
+                  <span class="badge tone-paper">8 sem</span>
+                </div>
+              </div>
+              <div>
+                <span class="eyebrow">Capacidade de trabalho</span>
+                <h3>Laboratório anaeróbico</h3>
+                <p>Sprints, ergômetros e intervalos para elevar seu limiar.</p>
+                <a class="text-link" href="#booking" data-track="1">
+                  Escolher ciclo
+                  <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </article>
+            <article class="panel track-card">
+              <div class="track-symbol">
+                <span
+                  class="tone-gold material-icons medallion"
+                  aria-hidden="true"
+                >
+                  bolt
+                </span>
+                <div class="track-badges">
+                  <span class="tone-gold badge">Carga</span>
+                  <span class="badge tone-paper">10 sem</span>
+                </div>
+              </div>
+              <div>
+                <span class="eyebrow">Strongman</span>
+                <h3>Objetos e carregadas</h3>
+                <p>
+                  Yokes, sacos, pedras e carregadas para força e estabilidade.
+                </p>
+                <a class="text-link" href="#booking" data-track="2">
+                  Escolher ciclo
+                  <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </article>
+            <article class="panel track-card">
+              <div class="track-symbol">
+                <span
+                  class="tone-red material-icons medallion"
+                  aria-hidden="true"
+                >
+                  sports_mma
+                </span>
+                <div class="track-badges">
+                  <span class="tone-red badge">Técnica</span>
+                  <span class="badge tone-paper">8 sem</span>
+                </div>
+              </div>
+              <div>
+                <span class="eyebrow">Deslocamento</span>
+                <h3>Pugilismo clássico</h3>
+                <p>Sacos, rounds e boxe sombra. A técnica vem primeiro.</p>
+                <a class="text-link" href="#booking" data-track="3">
+                  Escolher ciclo
+                  <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </article>
+            <article class="panel track-card">
+              <div class="track-symbol">
+                <span
+                  class="tone-teal material-icons medallion"
+                  aria-hidden="true"
+                >
+                  self_improvement
+                </span>
+                <div class="track-badges">
+                  <span class="tone-teal badge">Recuperação</span>
+                  <span class="badge tone-paper">Contínuo</span>
+                </div>
+              </div>
+              <div>
+                <span class="eyebrow">Longevidade</span>
+                <h3>Mobilidade e estabilidade</h3>
+                <p>
+                  Controle articular, alongamento com carga e preparação dos
+                  tendões.
+                </p>
+                <a class="text-link" href="#booking" data-track="4">
+                  Escolher ciclo
+                  <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </article>
+            <article class="panel track-card">
+              <div class="track-symbol">
+                <span
+                  class="tone-gold material-icons medallion"
+                  aria-hidden="true"
+                >
+                  emoji_events
+                </span>
+                <div class="track-badges">
+                  <span class="tone-gold badge">Hipertrofia</span>
+                  <span class="badge tone-paper">12 sem</span>
+                </div>
+              </div>
+              <div>
+                <span class="eyebrow">Intensidade</span>
+                <h3>Hipertrofia clássica</h3>
+                <p>
+                  Princípios clássicos de musculação com acompanhamento da
+                  recuperação.
+                </p>
+                <a class="text-link" href="#booking" data-track="5">
+                  Escolher ciclo
+                  <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+      <section id="philosophy" class="section" tabindex="-1">
+        <div class="wrap">
+          <div class="section-intro">
+            <span class="tone-gold badge">O jeito Foundry</span>
+            <h2 class="display">Feito para quem treina de verdade.</h2>
+            <p>
+              Treinamos atletas, professores e quem respeita o espaço. Todo
+              membro conhece cada treinador pelo nome.
+            </p>
+          </div>
+          <div class="philosophy-grid">
+            <article class="panel guild-card tone-teal">
+              <span class="badge tone-gold">Carta do clube</span>
+              <span class="foundry-mark" aria-hidden="true">
+                <span class="material-icons">fitness_center</span>
+              </span>
+              <h3>Um clube independente</h3>
+              <p>
+                Magnésio, racks de competição e espaço para treinar com aço
+                calibrado.
+              </p>
+            </article>
+            <div class="values-grid">
+              <article class="panel value-card">
+                <span
+                  class="tone-red material-icons icon-tile"
+                  aria-hidden="true"
+                >
+                  military_tech
+                </span>
+                <h3>Aço calibrado</h3>
+                <p>
+                  Racks de competição, plataformas de terra e anilhas de aço
+                  calibradas.
+                </p>
+              </article>
+              <article class="panel value-card">
+                <span
+                  class="tone-teal material-icons icon-tile"
+                  aria-hidden="true"
+                >
+                  workspace_premium
+                </span>
+                <h3>Mentores veteranos</h3>
+                <p>
+                  Atletas e treinadores experientes orientam cada ciclo e
+                  repetição.
+                </p>
+              </article>
+              <article class="panel value-card">
+                <span
+                  class="tone-gold material-icons icon-tile"
+                  aria-hidden="true"
+                >
+                  ac_unit
+                </span>
+                <h3>Contraste térmico</h3>
+                <p>
+                  Vapor, imersão gelada e respiração guiada para recuperação.
+                </p>
+              </article>
+              <article class="panel value-card">
+                <span
+                  class="tone-ink material-icons icon-tile"
+                  aria-hidden="true"
+                >
+                  verified
+                </span>
+                <h3>Vagas limitadas</h3>
+                <p>Limitamos as vagas para você treinar sem fila.</p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="members" class="section tan-section" tabindex="-1">
+        <div class="wrap">
+          <div class="section-intro">
+            <span class="tone-gold badge">Relatos dos membros</span>
+            <h2 class="display">Vozes do clube.</h2>
+          </div>
+          <div class="members-grid">
+            <figure class="panel quote-card">
+              <blockquote>
+                “Somei 18 kg ao meu total em seis meses. A orientação do Hank
+                mudou tudo.”
+              </blockquote>
+              <figcaption>
+                <strong>Trevor Nivales</strong>
+                <span class="eyebrow">Desde 2016</span>
+              </figcaption>
+            </figure>
+            <figure class="panel quote-card">
+              <blockquote>
+                “Sem fila no rack. Só gente que respeita o treino e guarda as
+                anilhas.”
+              </blockquote>
+              <figcaption>
+                <strong>Simone Vance</strong>
+                <span class="eyebrow">Foundry Private</span>
+              </figcaption>
+            </figure>
+            <figure class="panel quote-card">
+              <blockquote>
+                “Os treinos de trenó e mobilidade me levaram à primeira
+                competição master aos 46.”
+              </blockquote>
+              <figcaption>
+                <strong>Arthur Pendleton</strong>
+                <span class="eyebrow">Open Floor</span>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+      <section id="coaches" class="section" tabindex="-1">
+        <div class="wrap">
+          <div class="section-intro">
+            <span class="tone-red badge">Equipe de treinadores</span>
+            <h2 class="display">Liderado por quem vive o treino.</h2>
+            <p>
+              Cada treinador segue treinando, competindo e escrevendo seus
+              próprios programas.
+            </p>
+          </div>
+          <div class="coaches-grid">
+            <article class="panel coach-card">
+              <div class="coach-symbol">
+                <span
+                  class="tone-red material-icons medallion"
+                  aria-hidden="true"
+                >
+                  fitness_center
+                </span>
+                <span class="badge tone-gold">USAPL</span>
+              </div>
+              <div>
+                <h3>Hank Callahan</h3>
+                <div class="eyebrow">Treinador-chefe de powerlifting</div>
+                <p>Agachamento, supino, terra e strongman</p>
+                <div class="icon-links">
+                  <a
+                    href="#tracks"
+                    aria-label="Ciclos de treino — Hank Callahan"
+                  >
+                    <span class="material-icons" aria-hidden="true">
+                      fitness_center
+                    </span>
+                  </a>
+                  <a href="#plans" aria-label="Planos">
+                    <span class="material-icons" aria-hidden="true">
+                      public
+                    </span>
+                  </a>
+                </div>
+              </div>
+            </article>
+            <article class="panel coach-card">
+              <div class="coach-symbol">
+                <span
+                  class="tone-teal material-icons medallion"
+                  aria-hidden="true"
+                >
+                  timer
+                </span>
+                <span class="badge tone-gold">CSCS</span>
+              </div>
+              <div>
+                <h3>Mara Lin-Cruz</h3>
+                <div class="eyebrow">Treinadora de resistência</div>
+                <p>Sprints, limiar e pista</p>
+                <div class="icon-links">
+                  <a
+                    href="#tracks"
+                    aria-label="Ciclos de treino — Mara Lin-Cruz"
+                  >
+                    <span class="material-icons" aria-hidden="true">timer</span>
+                  </a>
+                  <a href="#plans" aria-label="Planos">
+                    <span class="material-icons" aria-hidden="true">
+                      public
+                    </span>
+                  </a>
+                </div>
+              </div>
+            </article>
+            <article class="panel coach-card">
+              <div class="coach-symbol">
+                <span
+                  class="tone-red material-icons medallion"
+                  aria-hidden="true"
+                >
+                  sports_mma
+                </span>
+                <span class="badge tone-gold">USA Boxing</span>
+              </div>
+              <div>
+                <h3>Peter Mercer</h3>
+                <div class="eyebrow">Treinador de boxe</div>
+                <p>Luvas, ringue e saco pesado</p>
+                <div class="icon-links">
+                  <a
+                    href="#tracks"
+                    aria-label="Ciclos de treino — Peter Mercer"
+                  >
+                    <span class="material-icons" aria-hidden="true">
+                      fitness_center
+                    </span>
+                  </a>
+                  <a href="#plans" aria-label="Planos">
+                    <span class="material-icons" aria-hidden="true">
+                      public
+                    </span>
+                  </a>
+                </div>
+              </div>
+            </article>
+            <article class="panel coach-card">
+              <div class="coach-symbol">
+                <span
+                  class="tone-teal material-icons medallion"
+                  aria-hidden="true"
+                >
+                  self_improvement
+                </span>
+                <span class="badge tone-gold">DPT</span>
+              </div>
+              <div>
+                <h3>Clara Lindqvist</h3>
+                <div class="eyebrow">Saúde articular e mobilidade</div>
+                <p>Tendões e recuperação ativa</p>
+                <div class="icon-links">
+                  <a
+                    href="#tracks"
+                    aria-label="Ciclos de treino — Clara Lindqvist"
+                  >
+                    <span class="material-icons" aria-hidden="true">timer</span>
+                  </a>
+                  <a href="#plans" aria-label="Planos">
+                    <span class="material-icons" aria-hidden="true">
+                      public
+                    </span>
+                  </a>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+      <div class="stats-strip tan-section">
+        <div class="wrap stats-grid">
+          <div class="panel stat">
+            <strong>40+</strong>
+            <span>Anos de treino</span>
+          </div>
+          <div class="panel stat">
+            <strong>1,850</strong>
+            <span>Membros ativos</span>
+          </div>
+          <div class="panel stat">
+            <strong>18</strong>
+            <span>Grupos orientados</span>
+          </div>
+          <div class="panel stat">
+            <strong>16 H</strong>
+            <span>Acesso diário</span>
+          </div>
+        </div>
+      </div>
+      <section
+        id="plans"
+        class="section tan-section plans-section"
+        tabindex="-1"
+      >
+        <div class="wrap">
+          <div class="section-intro">
+            <span class="tone-gold badge">Mensalidades</span>
+            <h2 class="display">Mensalidades claras. Treino sério.</h2>
+            <p>Planos diretos para quem leva o treino a sério.</p>
+          </div>
+          <div class="plans-grid">
+            <article class="panel plan-card">
+              <h3>Foundry Private</h3>
+              <p>
+                Acesso integral, treino individual, armário privativo e
+                recuperação prioritária.
+              </p>
+              <div class="price">
+                <strong>$185</strong>
+                / mês
+              </div>
+              <ul>
+                <li>
+                  <span class="material-icons" aria-hidden="true">
+                    check_circle_outline
+                  </span>
+                  Tudo do Guild Full
+                </li>
+                <li>
+                  <span class="material-icons" aria-hidden="true">
+                    check_circle_outline
+                  </span>
+                  Sessões individuais semanais
+                </li>
+                <li>
+                  <span class="material-icons" aria-hidden="true">
+                    check_circle_outline
+                  </span>
+                  Armário próprio e lavanderia
+                </li>
+                <li>
+                  <span class="material-icons" aria-hidden="true">
+                    check_circle_outline
+                  </span>
+                  Avaliação trimestral de força
+                </li>
+                <li>
+                  <span class="material-icons" aria-hidden="true">
+                    check_circle_outline
+                  </span>
+                  Prioridade na recuperação
+                </li>
+              </ul>
+              <a class="button" href="#booking" data-plan="0">
+                Escolher Foundry Private
+              </a>
+            </article>
+            <article class="popular-plan panel plan-card">
+              <span class="badge tone-red popular-badge">
+                Favorito dos membros
+              </span>
+              <h3>Guild Full</h3>
+              <p>Acesso ilimitado aos ciclos, programação e área térmica.</p>
+              <div class="price">
+                <strong>$95</strong>
+                / mês
+              </div>
+              <ul>
+                <li>
+                  <span class="material-icons" aria-hidden="true">
+                    check_circle_outline
+                  </span>
+                  Tudo do Open Floor
+                </li>
+                <li>
+                  <span class="material-icons" aria-hidden="true">
+                    check_circle_outline
+                  </span>
+                  Ciclos em grupo ilimitados
+                </li>
+                <li>
+                  <span class="material-icons" aria-hidden="true">
+                    check_circle_outline
+                  </span>
+                  Ciclo personalizado de 12 semanas
+                </li>
+                <li>
+                  <span class="material-icons" aria-hidden="true">
+                    check_circle_outline
+                  </span>
+                  Vapor e imersão gelada
+                </li>
+                <li>
+                  <span class="material-icons" aria-hidden="true">
+                    check_circle_outline
+                  </span>
+                  Dois passes mensais para convidados
+                </li>
+              </ul>
+              <a class="primary button" href="#booking" data-plan="1">
+                Escolher Guild Full
+              </a>
+            </article>
+            <article class="panel plan-card">
+              <h3>Open Floor</h3>
+              <p>Acesso às barras, corredor de grama e ergômetros.</p>
+              <div class="price">
+                <strong>$45</strong>
+                / mês
+              </div>
+              <ul>
+                <li>
+                  <span class="material-icons" aria-hidden="true">
+                    check_circle_outline
+                  </span>
+                  Acesso diário (6h às 21h)
+                </li>
+                <li>
+                  <span class="material-icons" aria-hidden="true">
+                    check_circle_outline
+                  </span>
+                  Racks e anilhas de competição
+                </li>
+                <li>
+                  <span class="material-icons" aria-hidden="true">
+                    check_circle_outline
+                  </span>
+                  Três zonas de movimento
+                </li>
+                <li>
+                  <span class="material-icons" aria-hidden="true">
+                    check_circle_outline
+                  </span>
+                  Magnésio, cintos e elásticos incluídos
+                </li>
+              </ul>
+              <a class="button" href="#booking" data-plan="2">
+                Escolher Open Floor
+              </a>
+            </article>
+          </div>
+        </div>
+      </section>
+      <section id="booking" class="section" tabindex="-1">
+        <div class="wrap">
+          <div class="section-intro">
+            <h2 class="display">Defina seu plano de treino.</h2>
+            <p>
+              Escolha seu plano, ciclo e horário para comparar as opções de
+              treino.
+            </p>
+          </div>
+          <div class="booking-grid">
+            <aside
+              class="panel booking-summary tone-teal"
+              aria-label="Resumo do treino"
+              aria-live="polite"
+            >
+              <div class="summary-top">
+                <span class="badge tone-gold">Seleção atual</span>
+                <span class="material-icons" aria-hidden="true">
+                  assignment
+                </span>
+              </div>
+              <div class="summary-plan">
+                <div>
+                  <small>Plano selecionado</small>
+                  <h3 id="summary-plan">Guild Full</h3>
+                </div>
+                <span class="badge tone-gold" id="summary-price">
+                  $95 / mês
+                </span>
+              </div>
+              <dl>
+                <div>
+                  <dt>Ciclo</dt>
+                  <dd id="summary-track">Fundamentos de powerlifting</dd>
+                </div>
+                <div>
+                  <dt>Treinador</dt>
+                  <dd id="summary-coach">Hank Callahan</dd>
+                </div>
+                <div>
+                  <dt>Horário</dt>
+                  <dd id="summary-window">Manhã cedo (6h às 9h)</dd>
+                </div>
+              </dl>
+              <div class="included">
+                <strong>Incluso no plano</strong>
+                <p id="summary-description">
+                  Acesso ilimitado aos ciclos, programação e área térmica.
+                </p>
+              </div>
+            </aside>
+            <fieldset class="panel training-options" disabled>
+              <legend class="visually-hidden">Opções de treino</legend>
+              <div class="select-fields">
+                <label>
+                  Plano
+                  <select id="plan">
+                    <option
+                      value="0"
+                      data-name="Foundry Private"
+                      data-price="$185 / mês"
+                      data-description="Acesso integral, treino individual, armário privativo e recuperação prioritária."
+                    >
+                      Foundry Private ($185/mês)
+                    </option>
+                    <option
+                      value="1"
+                      selected
+                      data-name="Guild Full"
+                      data-price="$95 / mês"
+                      data-description="Acesso ilimitado aos ciclos, programação e área térmica."
+                    >
+                      Guild Full ($95/mês)
+                    </option>
+                    <option
+                      value="2"
+                      data-name="Open Floor"
+                      data-price="$45 / mês"
+                      data-description="Acesso às barras, corredor de grama e ergômetros."
+                    >
+                      Open Floor ($45/mês)
+                    </option>
+                  </select>
+                </label>
+                <label>
+                  Ciclo de treino
+                  <select id="track">
+                    <option value="0" selected>
+                      Fundamentos de powerlifting
+                    </option>
+                    <option value="1">Laboratório anaeróbico</option>
+                    <option value="2">Objetos e carregadas</option>
+                    <option value="3">Pugilismo clássico</option>
+                    <option value="4">Mobilidade e estabilidade</option>
+                    <option value="5">Hipertrofia clássica</option>
+                  </select>
+                </label>
+                <label>
+                  Treinador de preferência
+                  <select id="coach">
+                    <option value="0" selected>Hank Callahan</option>
+                    <option value="1">Mara Lin-Cruz</option>
+                    <option value="2">Peter Mercer</option>
+                    <option value="3">Clara Lindqvist</option>
+                  </select>
+                </label>
+                <label>
+                  Horário de preferência
+                  <select id="window">
+                    <option value="0" selected>Manhã cedo (6h às 9h)</option>
+                    <option value="1">Meio-dia (11h às 15h)</option>
+                    <option value="2">Fim de tarde (16h às 21h)</option>
+                  </select>
+                </label>
+              </div>
+              <p class="demo-note">
+                Esta é uma simulação. Suas escolhas ficam nesta página.
+              </p>
+            </fieldset>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="footer-grid">
+          <div>
+            <h2>Horários do clube</h2>
+            <dl class="floor-hours">
+              <div>
+                <dt>Seg – Sex</dt>
+                <dd>6:00 AM – 9:00 PM</dd>
+              </div>
+              <div>
+                <dt>Sábado</dt>
+                <dd>7:00 AM – 4:00 PM</dd>
+              </div>
+              <div>
+                <dt>Domingo</dt>
+                <dd>8:00 AM – 2:00 PM</dd>
+              </div>
+            </dl>
+          </div>
+          <div>
+            <h2>Mapa do clube</h2>
+            <nav aria-label="Mapa do clube" class="footer-nav">
+              <a href="#club">Clube</a>
+              <a href="#spaces">Espaços</a>
+              <a href="#tracks">Ciclos</a>
+              <a href="#philosophy">Filosofia</a>
+              <a href="#members">Membros</a>
+              <a href="#coaches">Treinadores</a>
+              <a href="#plans">Planos</a>
+            </nav>
+          </div>
+          <div>
+            <a class="wordmark" href="#club">
+              <span class="foundry-mark" aria-hidden="true">
+                <span class="material-icons">fitness_center</span>
+              </span>
+              <span>Foundry Barbell</span>
+            </a>
+            <p>
+              Clube independente de força e condicionamento fundado em 1984. Aço
+              calibrado, treino clássico e mensalidades transparentes.
+            </p>
+            <div class="icon-links">
+              <a href="#coaches" aria-label="Treinadores">
+                <span class="material-icons" aria-hidden="true">
+                  workspace_premium
+                </span>
+              </a>
+              <a href="#spaces" aria-label="Espaços">
+                <span class="material-icons" aria-hidden="true">
+                  photo_camera
+                </span>
+              </a>
+              <a href="#club" aria-label="Clube">
+                <span class="material-icons" aria-hidden="true">public</span>
+              </a>
+            </div>
+          </div>
+        </div>
+        <p class="copyright">© Foundry Barbell Club. Forjado em aço.</p>
+      </div>
+    </footer>
   </body>
 </html>

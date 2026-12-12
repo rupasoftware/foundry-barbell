@@ -1,7 +1,0 @@
-ROADMAP.md
-dist
-test-results
-playwright-report
-.wrangler
-.lighthouseci
-server/submissions/logo.js

@@ -1,20 +1,13 @@
 import { defineConfig } from '@playwright/test'
 
-const host = '127.0.0.1'
-const port = 4174
-const baseURL = `http://${host}:${port}`
-const isCI = Boolean(process.env.CI)
+const url = 'http://127.0.0.1:4173'
 
 export default defineConfig({
-  testDir: './test/e2e',
-  forbidOnly: isCI,
-  use: {
-    baseURL,
-    browserName: 'chromium',
-    trace: 'retain-on-failure',
-  },
+  testDir: './test',
+  use: { baseURL: url, trace: 'retain-on-failure' },
   webServer: {
-    command: 'npm run preview',
-    url: baseURL,
+    command:
+      'npm run build && npm run preview -- --host 127.0.0.1 --port 4173 --strictPort',
+    url,
   },
 })

@@ -1,48 +1,36 @@
 # Foundry Barbell Club
 
-Site em português, inglês e espanhol com planos de treino, pedidos de reserva e inscrição na newsletter. A página principal é pré-renderizada em português com Vue, Sass e Vite.
+Site demonstrativo de um clube de força, com páginas em português, inglês e espanhol. O conteúdo e a navegação são HTML. O CSS define o visual compartilhado, e o JavaScript atualiza o resumo da simulação de treino e complementa a navegação. A simulação mantém as escolhas na página atual e não coleta dados pessoais.
 
 ## Desenvolvimento
 
-Use Node.js 24.23.0, a mesma versão do Docker e da CI.
+Use Node.js 24 LTS.
 
 ```sh
 npm ci
 npm run dev
 ```
 
-Para desenvolver os formulários, copie `.dev.vars.example` para `.dev.vars` com credenciais do Mailtrap Sandbox. Em outro terminal, prepare a base local e inicie o Wrangler. O Vite encaminha `/api` ao Wrangler.
+Edite o conteúdo em `index.html`, `en.html` e `es.html`. As três páginas compartilham `styles.css`, `main.js` e as fontes locais em `assets/`. O favicon e as licenças das fontes ficam em `public/`.
+
+## Build e publicação
 
 ```sh
 npm run build
-npm run db:local
 npm run preview
 ```
 
-O Wrangler serve o build em `http://127.0.0.1:4174`. Para uma prévia isolada pelo Docker, use `docker compose up --build` e abra `http://127.0.0.1:8080`. O Compose padrão permite verificar o site e o comportamento da API sem credenciais. Os testes de Sandbox usam um arquivo de configuração fornecido somente ao runtime.
+`npm run preview` serve a build local para conferência. Para publicar, copie o conteúdo de `dist/` para a raiz ou um subdiretório de uma hospedagem estática e use `index.html` como página inicial. Mantenha a estrutura de pastas e os nomes dos arquivos. A hospedagem serve os arquivos por HTTP ou HTTPS sem Node.js e sem regras de rotas específicas.
 
-| Diretório             | Responsabilidade                                                      |
-| --------------------- | --------------------------------------------------------------------- |
-| `src/app/`            | Layout, navegação e idiomas                                           |
-| `src/domains/home/`   | Conteúdo, sessões e reserva                                           |
-| `functions/api/`      | Pontos de entrada nativos do Cloudflare Pages                         |
-| `server/submissions/` | Validação, rate limiting e duplicidade, e-mails e integração Mailtrap |
-| `migrations/`         | Esquema do D1 para os formulários                                     |
-| `scripts/` e `test/`  | Build, SEO e validação                                                |
-
-## Validação da release
+## Testes E2E
 
 ```sh
-docker build --target checks -t foundry-checks .
-docker run --rm --init --shm-size=1g --mount "type=bind,source=${PWD}/test-results,target=/app/test-results" foundry-checks
+npx playwright install chromium
+npm run test:e2e
 ```
 
-Crie `test-results` antes de executar o comando com `--mount`. Aponte o Docker para contêineres Linux. A rotina verifica os dois perfis de publicação. O Lighthouse usa três rodadas por dispositivo no Wrangler e exige mediana de pelo menos 95 nas quatro categorias.
-
-Para executar as mesmas verificações localmente, use `npx playwright install chromium` e `npm run ci`. O job do Windows usa `npm run ci -- checks`. O CodeQL continua como job separado no GitHub Actions. Para tentar reproduzir sua análise local, use `act push -j codeql`.
-
-Consulte o [guia de publicação](docs/deployment.md) para configurar Cloudflare Pages e Mailtrap, e a [auditoria da versão](docs/release-audit.md) para os resultados e limites de verificação.
+O Playwright gera e serve a build localmente para verificar a navegação, os idiomas, o layout responsivo e a simulação de treino.
 
 ## Licença
 
-[MIT](LICENSE). As fontes do site mantêm suas próprias licenças. O subconjunto de ícones vem de `@material-design-icons/font@0.14.15` e inclui a [licença Apache 2.0](public/material-icons-license.txt). Para recompilá-lo, execute `python scripts/subset-icons.py /caminho/material-icons.woff2` com FontTools e Brotli instalados.
+Código sob a [licença MIT](LICENSE). As fontes têm licenças próprias em [public/licenses](public/licenses).
