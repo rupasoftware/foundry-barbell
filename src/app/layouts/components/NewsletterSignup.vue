@@ -5,6 +5,7 @@ import { submitForm } from '../../../shared/api/submissions'
 
 const { t } = useI18n({ useScope: 'global' })
 const email = shallowRef('')
+const website = shallowRef('')
 const received = shallowRef(false)
 const submitting = shallowRef(false)
 const failed = shallowRef(false)
@@ -15,7 +16,10 @@ async function subscribe() {
   failed.value = false
 
   try {
-    await submitForm('newsletter', { email: email.value })
+    await submitForm('newsletter', {
+      email: email.value,
+      ...(website.value && { website: website.value }),
+    })
     received.value = true
   } catch {
     failed.value = true
@@ -30,6 +34,7 @@ async function subscribe() {
     <h2>{{ t('footer.theWeeklyDispatch') }}</h2>
     <p>{{ t('footer.description') }}</p>
     <form class="newsletter" :aria-busy="submitting" @submit.prevent="subscribe">
+      <input v-model="website" hidden tabindex="-1" name="website" autocomplete="off" />
       <input
         v-model.trim="email"
         type="email"

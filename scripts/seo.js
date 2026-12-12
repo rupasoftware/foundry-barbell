@@ -22,7 +22,14 @@ export function publicationOrigin(siteUrl) {
   return url.origin
 }
 
-export function sitePublication({ VITE_SITE_URL, VITE_SITE_INDEXABLE }) {
+export function sitePublication({
+  VITE_SITE_URL,
+  VITE_SITE_INDEXABLE,
+  SITE_ENV,
+  CF_PAGES,
+  CF_PAGES_BRANCH,
+  CF_PAGES_PRODUCTION_BRANCH = 'main',
+}) {
   const origin = publicationOrigin(VITE_SITE_URL)
   const setting = VITE_SITE_INDEXABLE?.trim()
 
@@ -33,12 +40,22 @@ export function sitePublication({ VITE_SITE_URL, VITE_SITE_INDEXABLE }) {
     throw new Error('VITE_SITE_URL is required when VITE_SITE_INDEXABLE is true')
   }
 
-  return { origin, indexable: Boolean(origin && setting !== 'false') }
+  if (setting === 'true' && SITE_ENV !== 'production') {
+    throw new Error('Indexing requires SITE_ENV=production')
+  }
+  if (setting === 'true' && CF_PAGES === '1' && CF_PAGES_BRANCH !== CF_PAGES_PRODUCTION_BRANCH) {
+    throw new Error('Cloudflare Pages preview branches cannot publish an indexable build')
+  }
+  if (setting === 'true' && new URL(origin).hostname.endsWith('.pages.dev')) {
+    throw new Error('An indexable build requires the production custom domain')
+  }
+
+  return { origin, indexable: setting === 'true' }
 }
 
 export function createSeoFiles(html, { origin, indexable }) {
   const title = html.match(/<title>([^<]+)<\/title>/)[1]
-  const description = html.match(/<meta name="description" content="([^"]+)"/)[1]
+  const description = html.match(/<meta\s+name="description"\s+content="([^"]+)"/)[1]
   const canonical = origin ? origin + '/' : null
 
   const tags = [
@@ -56,7 +73,8 @@ export function createSeoFiles(html, { origin, indexable }) {
   if (canonical) {
     const url = escapeHtml(canonical)
     const image = escapeHtml(new URL('/social-card.jpg', canonical).href)
-    const imageAlt = 'Símbolo do Foundry Barbell Club ao lado do slogan Forje fibra que resiste ao tempo.'
+    const imageAlt =
+      'Símbolo do Foundry Barbell Club ao lado do slogan Forje fibra que resiste ao tempo.'
     const schema = {
       '@context': 'https://schema.org',
       '@type': 'WebSite',
@@ -64,6 +82,12 @@ export function createSeoFiles(html, { origin, indexable }) {
       url: canonical,
       description,
       inLanguage: 'pt-BR',
+      publisher: {
+        '@type': 'Organization',
+        '@id': canonical + '#club',
+        name: 'Foundry Barbell Club',
+        url: canonical,
+      },
     }
 
     tags.push(

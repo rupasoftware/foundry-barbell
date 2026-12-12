@@ -1,21 +1,24 @@
 import { fileURLToPath, URL } from 'node:url'
-
-import { defineConfig, loadEnv } from 'vite'
+import { defineConfig } from 'vite'
 import vue from '@vitejs/plugin-vue'
-import { createSubmissionMiddleware } from './server/submissions/http.js'
+import VueI18n from '@intlify/unplugin-vue-i18n/vite'
 
-// https://vite.dev/config/
-export default defineConfig(({ mode }) => {
-  const mountApi = (server) => {
-    const env = loadEnv(mode, process.cwd(), ['CONTACT_EMAIL_', 'MAILTRAP_'])
-    server.middlewares.use(createSubmissionMiddleware(env))
-  }
-
-  return {
-    plugins: [vue(), { name: 'submission-api', configureServer: mountApi, configurePreviewServer: mountApi }],
-    appType: 'mpa',
-    resolve: {
-      alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) },
-    },
-  }
+export default defineConfig({
+  plugins: [
+    vue(),
+    VueI18n({
+      include: fileURLToPath(new URL('./src/app/i18n/locales/**', import.meta.url)),
+      fullInstall: false,
+      dropMessageCompiler: true,
+    }),
+  ],
+  appType: 'mpa',
+  build: { assetsInlineLimit: 0 },
+  server: {
+    headers: { 'X-Robots-Tag': 'noindex' },
+    proxy: { '/api': 'http://127.0.0.1:4174' },
+  },
+  resolve: {
+    alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) },
+  },
 })

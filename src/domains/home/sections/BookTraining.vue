@@ -22,6 +22,7 @@ const form = reactive({
   notes: '',
 })
 const reference = shallowRef('')
+const website = shallowRef('')
 const submitting = shallowRef(false)
 const failed = shallowRef(false)
 const confirmation = useTemplateRef('confirmation')
@@ -41,6 +42,7 @@ watch(
     if (selection.track !== undefined) form.track = selection.track
     reference.value = ''
   },
+  { immediate: true },
 )
 
 async function reserve() {
@@ -49,7 +51,10 @@ async function reserve() {
   failed.value = false
 
   try {
-    const result = await submitForm('reservation', form)
+    const result = await submitForm('reservation', {
+      ...form,
+      ...(website.value && { website: website.value }),
+    })
     if (typeof result?.reference !== 'string') throw new Error('Missing reservation reference')
     reference.value = result.reference
   } catch {
@@ -130,6 +135,7 @@ async function edit() {
           </div>
         </div>
         <form v-else class="panel booking-form" :aria-busy="submitting" @submit.prevent="reserve">
+          <input v-model="website" hidden tabindex="-1" name="website" autocomplete="off" />
           <div class="select-fields">
             <label
               >{{ t('booking.membershipPlan')

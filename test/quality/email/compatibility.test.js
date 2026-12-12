@@ -5,7 +5,16 @@ import { bookingMessage, newsletterMessage } from '../../../server/submissions/e
 
 const minimumScore = 95
 const email = 'atleta@example.com'
-const reservation = { name: 'Ana', email, phone: '', notes: '', plan: 0, track: 0, coach: 0, window: 0 }
+const reservation = {
+  name: 'Ana',
+  email,
+  phone: '',
+  notes: '',
+  plan: 0,
+  track: 0,
+  coach: 0,
+  window: 0,
+}
 const reference = 'FBC-1984-ABC12345'
 const templates = {
   reservation: bookingMessage(reservation, reference),
@@ -22,7 +31,9 @@ for (const [name, { html, text }] of Object.entries(templates)) {
     const { compatibility } = await auditEmail(html, { targetingPolicy: 'strict' })
     const scores = Object.entries(compatibility.scores)
     assert.ok(scores.length > 0, 'Emailens returned no compatibility scores')
-    t.diagnostic(`Lowest score: ${Math.min(...scores.map(([, result]) => result.score))}/100 across ${scores.length} clients`)
+    t.diagnostic(
+      `Lowest score: ${Math.min(...scores.map(([, result]) => result.score))}/100 across ${scores.length} clients`,
+    )
     assert.deepEqual(
       scores
         .filter(([, { score }]) => !Number.isFinite(score) || score < minimumScore)

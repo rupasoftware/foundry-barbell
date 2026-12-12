@@ -1,11 +1,10 @@
-import { readFileSync } from 'node:fs'
-import { URL } from 'node:url'
+import logoContent from './logo.js'
 import { coaches, hours, plans, tracks } from '../../src/domains/home/data/content.js'
 import messages from '../../src/app/i18n/locales/pt-BR.json' with { type: 'json' }
 
 const entities = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }
 const logo = {
-  content: readFileSync(new URL('./logo.png', import.meta.url)).toString('base64'),
+  content: logoContent,
   filename: 'foundry-logo.png',
   type: 'image/png',
   disposition: 'inline',
@@ -20,7 +19,12 @@ function renderValue(value) {
   return value
     .split(/(\S{32,})/u)
     .map((part, index) =>
-      index % 2 ? part.match(/.{1,24}/gu).map(escapeHtml).join('<wbr>') : escapeHtml(part),
+      index % 2
+        ? part
+            .match(/.{1,24}/gu)
+            .map(escapeHtml)
+            .join('<wbr>')
+        : escapeHtml(part),
     )
     .join('')
     .replace(/\r\n|\r|\n/g, '<br>')
@@ -28,11 +32,13 @@ function renderValue(value) {
 
 function notification({ replyTo, title, subject, details }) {
   const rows = details
-    .map(([label, value]) => `
+    .map(
+      ([label, value]) => `
       <p style="margin:0 0 14px;line-height:1.5">
         <strong>${escapeHtml(label)}</strong><br>
         ${renderValue(value)}
-      </p>`)
+      </p>`,
+    )
     .join('')
 
   return {
@@ -48,6 +54,7 @@ function notification({ replyTo, title, subject, details }) {
     <title>${escapeHtml(title)} | Foundry Barbell Club</title>
   </head>
   <body style="margin:0;background-color:#f3ecdc;color:#1c1b18;font-family:Arial,sans-serif">
+    <div style="display:none;max-height:0;overflow:hidden">${escapeHtml(subject)}</div>
     <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0">
       <tr>
         <td align="center" style="padding:20px 12px">

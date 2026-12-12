@@ -101,7 +101,7 @@ html {
   .menu-toggle .material-icons {
     color: var(--ink);
   }
-  .mobile-menu {
+  .mobile-menu:not([hidden]) {
     position: absolute;
     display: block;
     inset: calc(100% + 9px) 0 auto;

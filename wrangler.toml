@@ -1,0 +1,8 @@
+name = "foundry-barbell"
+compatibility_date = "2026-10-01"
+
+# Pages runtime bindings are managed in the dashboard. This file supplies local bindings.
+[[d1_databases]]
+binding = "SUBMISSIONS_DB"
+database_name = "foundry-submissions-local"
+database_id = "00000000-0000-0000-0000-000000000001"

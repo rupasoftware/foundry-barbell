@@ -11,3 +11,6 @@ coverage
 .dev.vars
 .dev.vars.*
 .wrangler/
+.lighthouseci/
+test-results/
+playwright-report/

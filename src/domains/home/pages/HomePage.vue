@@ -1,11 +1,11 @@
 <script setup>
-import { onMounted, onUnmounted, shallowRef } from 'vue'
+import { defineAsyncComponent, onMounted, onUnmounted, shallowRef } from 'vue'
 import { useI18n } from 'vue-i18n'
 import ClubMark from '../../../shared/ui/ClubMark.vue'
 import SectionIntro from '../../../shared/ui/SectionIntro.vue'
-import BookTraining from '../sections/BookTraining.vue'
 import { clubStats, coaches, plans, spaces, testimonials, tracks, values } from '../data/content'
 
+const BookTraining = defineAsyncComponent(() => import('../sections/BookTraining.vue'))
 const { locale, t } = useI18n({ useScope: 'global' })
 const selection = shallowRef(null)
 let revealObserver
@@ -13,19 +13,19 @@ let revealObserver
 onMounted(() => {
   if (!('IntersectionObserver' in window)) return
 
+  const firstObservation = new WeakSet()
   revealObserver = new IntersectionObserver((entries, observer) => {
     for (const { isIntersecting, target } of entries) {
+      const seen = firstObservation.has(target)
+      firstObservation.add(target)
       if (!isIntersecting) continue
-
-      target.classList.add('scroll-revealed')
+      if (seen) target.classList.add('scroll-revealed')
       observer.unobserve(target)
     }
   })
 
   for (const element of document.querySelectorAll('[data-scroll-reveal]')) {
-    if (element.getBoundingClientRect().top >= window.innerHeight) {
-      revealObserver.observe(element)
-    }
+    revealObserver.observe(element)
   }
 })
 

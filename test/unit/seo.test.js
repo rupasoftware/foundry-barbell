@@ -31,7 +31,11 @@ test('preview builds opt out of indexing and omit publication URLs', () => {
 test('public builds use the same canonical URL in metadata, schema and sitemap', () => {
   const { html, robots, sitemap } = createSeoFiles(
     document,
-    sitePublication({ VITE_SITE_URL: 'https://foundry.example' }),
+    sitePublication({
+      VITE_SITE_URL: 'https://foundry.example',
+      VITE_SITE_INDEXABLE: 'true',
+      SITE_ENV: 'production',
+    }),
   )
   assert.match(html, /content="index, follow"/)
   assert.ok(html.includes('<link rel="canonical" href="https://foundry.example/">'))
@@ -60,4 +64,27 @@ test('a preview with an HTTPS origin retains share metadata and opts out of inde
 
   assert.throws(() => sitePublication({ VITE_SITE_INDEXABLE: 'yes' }), /true or false/)
   assert.throws(() => sitePublication({ VITE_SITE_INDEXABLE: 'true' }), /VITE_SITE_URL is required/)
+})
+
+test('a preview origin is never sufficient to enable indexing', () => {
+  const production = {
+    VITE_SITE_URL: 'https://foundry.example',
+    VITE_SITE_INDEXABLE: 'true',
+    SITE_ENV: 'production',
+  }
+  assert.equal(sitePublication({ VITE_SITE_URL: production.VITE_SITE_URL }).indexable, false)
+  assert.throws(() => sitePublication({ ...production, SITE_ENV: 'preview' }), /SITE_ENV/)
+  assert.throws(
+    () =>
+      sitePublication({
+        ...production,
+        CF_PAGES: '1',
+        CF_PAGES_BRANCH: 'feature',
+      }),
+    /preview branches/,
+  )
+  assert.throws(
+    () => sitePublication({ ...production, VITE_SITE_URL: 'https://site.pages.dev' }),
+    /custom domain/,
+  )
 })

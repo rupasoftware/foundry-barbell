@@ -14,7 +14,7 @@ export default defineConfig({
     trace: 'retain-on-failure',
   },
   webServer: {
-    command: `npm run ${isCI ? 'preview' : 'dev'} -- --host ${host} --port ${port} --strictPort`,
+    command: 'npm run preview',
     url: baseURL,
   },
 })

@@ -1,78 +1,48 @@
-<h1 align="center">Foundry Barbell</h1>
+# Foundry Barbell Club
 
-<p align="center">
-  A landing page for Foundry Barbell Club, built with Vue 3, Sass, and Vite.
-</p>
+Site em português, inglês e espanhol com planos de treino, pedidos de reserva e inscrição na newsletter. A página principal é pré-renderizada em português com Vue, Sass e Vite.
 
-<p align="center">
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT License" /></a>
-  <img src="https://img.shields.io/badge/Vue-3-4FC08D?logo=vuedotjs&amp;logoColor=white" alt="Vue 3" />
-  <img src="https://img.shields.io/badge/Node.js-24-339933?logo=nodedotjs&amp;logoColor=white" alt="Node.js 24" />
-  <img src="https://img.shields.io/badge/Vite-8-646CFF?logo=vite&amp;logoColor=white" alt="Vite 8" />
-  <img src="https://img.shields.io/badge/Docker-Compose-2496ED?logo=docker&amp;logoColor=white" alt="Docker" />
-</p>
+## Desenvolvimento
 
----
-
-## Overview
-
-A multilingual club website with training plans, reservation requests, and a newsletter signup. The build prerenders the landing page in Portuguese.
-
-## Getting Started
-
-Use Node.js 22.18 or later in the 22.x series, or 24.12 or later.
+Use Node.js 24.23.0, a mesma versão do Docker e da CI.
 
 ```sh
 npm ci
 npm run dev
 ```
 
-Vite prints the local URL. If PowerShell blocks `npm.ps1`, use `npm.cmd`.
-
-## Project Structure
-
-| Path | Responsibility |
-| --- | --- |
-| `src/app/` | Layout, navigation, and translations |
-| `src/domains/home/` | Landing page, training data, and sections |
-| `server/submissions/` | Reservation and newsletter endpoints and Mailtrap adapter |
-| `scripts/` | Build and SEO generation |
-
-## Configuration
-
-Set `VITE_SITE_URL` to the public HTTPS origin to generate the canonical URL, social preview and sitemap. Set `VITE_SITE_INDEXABLE=false` for a preview with its own HTTPS origin. The preview keeps its share metadata and sends `noindex` without publishing a sitemap.
-
-See [the environment example](.env.example) for Mailtrap settings. Vite reads `.env.local`. Docker Compose reads the environment or `.env`. Sandbox mode uses the configured inbox. Sending mode requires a verified sender.
-
-To audit an indexable build in Lighthouse, build with `VITE_SITE_URL` set to an HTTPS origin and `VITE_SITE_INDEXABLE=true`, then run `npm run preview`. A build without the origin deliberately has `noindex` and fails Lighthouse's indexing check.
-
-## Build and Deployment
+Para desenvolver os formulários, copie `.dev.vars.example` para `.dev.vars` com credenciais do Mailtrap Sandbox. Em outro terminal, prepare a base local e inicie o Wrangler. O Vite encaminha `/api` ao Wrangler.
 
 ```sh
 npm run build
+npm run db:local
 npm run preview
 ```
 
-Run `docker compose up --build -d` to start Nginx and the Node.js submission API. The site is available at [127.0.0.1:8080](http://127.0.0.1:8080). Set `HOST_PORT` to change the port and run `docker compose down` to stop the services.
+O Wrangler serve o build em `http://127.0.0.1:4174`. Para uma prévia isolada pelo Docker, use `docker compose up --build` e abra `http://127.0.0.1:8080`. O Compose padrão permite verificar o site e o comportamento da API sem credenciais. Os testes de Sandbox usam um arquivo de configuração fornecido somente ao runtime.
 
-## Development
+| Diretório             | Responsabilidade                                                      |
+| --------------------- | --------------------------------------------------------------------- |
+| `src/app/`            | Layout, navegação e idiomas                                           |
+| `src/domains/home/`   | Conteúdo, sessões e reserva                                           |
+| `functions/api/`      | Pontos de entrada nativos do Cloudflare Pages                         |
+| `server/submissions/` | Validação, rate limiting e duplicidade, e-mails e integração Mailtrap |
+| `migrations/`         | Esquema do D1 para os formulários                                     |
+| `scripts/` e `test/`  | Build, SEO e validação                                                |
+
+## Validação da release
 
 ```sh
-npm run lint
-npm run test:unit
-npm run test:integration
-npm run build
-npm run test:quality
-npx playwright install chromium
-npm run test:e2e
+docker build --target checks -t foundry-checks .
+docker run --rm --init --shm-size=1g --mount "type=bind,source=${PWD}/test-results,target=/app/test-results" foundry-checks
 ```
 
-For local CI with Docker running, use `act push -j checks --matrix os:ubuntu-latest` to run the Linux job and `act push -j codeql` to run the security job. [The act configuration](.actrc) selects the runner image. On Windows, run the checks above directly. Set `CI=1` in the test environment to run Playwright against the production build.
+Crie `test-results` antes de executar o comando com `--mount`. Aponte o Docker para contêineres Linux. A rotina verifica os dois perfis de publicação. O Lighthouse usa três rodadas por dispositivo no Wrangler e exige mediana de pelo menos 95 nas quatro categorias.
 
-## License
+Para executar as mesmas verificações localmente, use `npx playwright install chromium` e `npm run ci`. O job do Windows usa `npm run ci -- checks`. O CodeQL continua como job separado no GitHub Actions. Para tentar reproduzir sua análise local, use `act push -j codeql`.
 
-[MIT License](LICENSE).
+Consulte o [guia de publicação](docs/deployment.md) para configurar Cloudflare Pages e Mailtrap, e a [auditoria da versão](docs/release-audit.md) para os resultados e limites de verificação.
 
----
+## Licença
 
-Maintained by [RUPA Software](https://github.com/rupasoftware).
+[MIT](LICENSE). As fontes do site mantêm suas próprias licenças. O subconjunto de ícones vem de `@material-design-icons/font@0.14.15` e inclui a [licença Apache 2.0](public/material-icons-license.txt). Para recompilá-lo, execute `python scripts/subset-icons.py /caminho/material-icons.woff2` com FontTools e Brotli instalados.

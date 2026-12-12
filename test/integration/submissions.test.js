@@ -1,15 +1,16 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { createServer } from 'node:http'
-import { once } from 'node:events'
-import { createSubmissionMiddleware } from '../../server/submissions/http.js'
+import { readFileSync } from 'node:fs'
+import { DatabaseSync } from 'node:sqlite'
+import { pagesSubmission } from '../../server/submissions/handler.js'
 import { createMailtrapSender } from '../../server/submissions/adapters/mailtrap.js'
 
 const env = {
   MAILTRAP_API_TOKEN: 'test-only-token',
+  SUBMISSIONS_HASH_KEY: 'local-test-submission-fingerprint-secret',
   MAILTRAP_INBOX_ID: '42',
-  CONTACT_EMAIL_FROM: 'site@example.com',
-  CONTACT_EMAIL_TO: 'club@example.com',
+  MAILTRAP_FROM_EMAIL: 'site@example.com',
+  MAILTRAP_TO_EMAIL: 'club@example.com',
 }
 const reservation = {
   name: 'Mateo Test',
@@ -22,39 +23,71 @@ const reservation = {
   window: 1,
 }
 
-async function createRuntime(t, { bindings = env, status = 200 } = {}) {
+function createRuntime(t, { bindings = env, status = 200, onDelivery } = {}) {
   const deliveries = []
-  const middleware = createSubmissionMiddleware(bindings, (config) => {
-    class TestClient {
-      constructor(options) {
-        assert.equal(options.token, env.MAILTRAP_API_TOKEN)
-        assert.equal(options.sandbox, true)
-        assert.equal(options.sandboxId, 42)
-      }
+  const database = new DatabaseSync(':memory:')
+  database.exec(
+    readFileSync(new URL('../../migrations/0001_submissions.sql', import.meta.url), 'utf8'),
+  )
+  t.after(() => database.close())
 
-      async send(message) {
-        deliveries.push(message)
-        return { success: status === 200 }
+  const d1 = {
+    prepare(sql) {
+      const statement = database.prepare(sql)
+      return {
+        bind(...args) {
+          return {
+            first: () => statement.get(...args),
+            run: () => statement.run(...args),
+            all: () => ({ results: statement.all(...args) }),
+          }
+        },
       }
-    }
-    return createMailtrapSender(config, TestClient)
-  })
-  const server = createServer((request, response) => middleware(request, response, () => response.writeHead(404).end()))
-  server.listen(0, '127.0.0.1')
-  await once(server, 'listening')
-  t.after(() => new Promise((resolve) => server.close(resolve)))
-  const origin = 'http://127.0.0.1:' + server.address().port
-  const get = (kind) => fetch(origin + '/api/' + kind)
-  const post = (kind, payload, headers = {}) => fetch(origin + '/api/' + kind, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', Origin: origin, ...headers },
-    body: JSON.stringify(payload),
-  })
+    },
+    batch(operations) {
+      database.exec('BEGIN')
+      try {
+        const results = operations.map((operation) => operation.all())
+        database.exec('COMMIT')
+        return results
+      } catch (error) {
+        database.exec('ROLLBACK')
+        throw error
+      }
+    },
+  }
+  const deliver = (config) =>
+    createMailtrapSender(config, async (url, options) => {
+      assert.equal(url, 'https://sandbox.api.mailtrap.io/api/send/42')
+      assert.equal(options.method, 'POST')
+      assert.equal(options.headers.Authorization, 'Bearer test-only-token')
+      assert.equal(options.redirect, 'manual')
+      assert.ok(options.signal instanceof AbortSignal)
+      deliveries.push(JSON.parse(options.body))
+      await onDelivery?.()
+      return Response.json({ success: status === 200 }, { status })
+    })
+  const handlers = Object.fromEntries(
+    ['reservation', 'newsletter'].map((kind) => [kind, pagesSubmission(kind, deliver)]),
+  )
+  const origin = 'https://foundry.example'
+  const call = (kind, options) =>
+    handlers[kind]({
+      request: new Request(origin + '/api/' + kind, options),
+      env: { ...bindings, SUBMISSIONS_DB: d1 },
+    })
+  const get = (kind) => call(kind, { method: 'GET' })
+  const post = (kind, payload, headers = {}) =>
+    call(kind, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Origin: origin, ...headers },
+      body: JSON.stringify(payload),
+    })
 
   return { get, post, deliveries }
 }
 
-test('Node reservations use the Mailtrap adapter and return a server-generated reference', async (t) => {
+test('Pages reservations use the Mailtrap adapter and return a server-generated reference', async (t) => {
   const { post, deliveries } = await createRuntime(t)
   const response = await post('reservation', reservation)
 
@@ -65,8 +98,8 @@ test('Node reservations use the Mailtrap adapter and return a server-generated r
   assert.equal(deliveries.length, 1)
 
   const [message] = deliveries
-  assert.equal(message.from.email, env.CONTACT_EMAIL_FROM)
-  assert.deepEqual(message.to, [{ email: env.CONTACT_EMAIL_TO }])
+  assert.equal(message.from.email, env.MAILTRAP_FROM_EMAIL)
+  assert.deepEqual(message.to, [{ email: env.MAILTRAP_TO_EMAIL }])
   assert.equal(message.reply_to.email, reservation.email)
   assert.ok(message.subject.includes(reference))
   assert.ok(message.text.includes('Foundry Private'))
@@ -96,7 +129,7 @@ test('newsletter requests go to the team with the visitor as reply-to', async (t
 
   assert.equal(response.status, 204)
   assert.equal(deliveries.length, 1)
-  assert.deepEqual(deliveries[0].to, [{ email: env.CONTACT_EMAIL_TO }])
+  assert.deepEqual(deliveries[0].to, [{ email: env.MAILTRAP_TO_EMAIL }])
   assert.equal(deliveries[0].reply_to.email, reservation.email)
   assert.ok(deliveries[0].html.includes(reservation.email))
   assert.ok(deliveries[0].text.includes(reservation.email))
@@ -128,4 +161,60 @@ test('missing configuration and provider failures never report a successful subm
   const offline = await createRuntime(t, { status: 502 })
   assert.equal((await offline.post('reservation', reservation)).status, 502)
   assert.equal(offline.deliveries.length, 1)
+})
+
+test('concurrent retries send once and replay the original reference', async (t) => {
+  const deliveryStarted = Promise.withResolvers()
+  const releaseDelivery = Promise.withResolvers()
+  const { post, deliveries } = createRuntime(t, {
+    onDelivery: () => {
+      deliveryStarted.resolve()
+      return releaseDelivery.promise
+    },
+  })
+  const pending = post('reservation', reservation)
+  await deliveryStarted.promise
+  try {
+    assert.equal((await post('reservation', reservation)).status, 409)
+  } finally {
+    releaseDelivery.resolve()
+  }
+  const first = await (await pending).json()
+  const replay = await post('reservation', reservation)
+  assert.equal(replay.status, 201)
+  assert.deepEqual(await replay.json(), first)
+  assert.equal(deliveries.length, 1)
+})
+
+test('rejects a filled honeypot and limits traffic across both endpoints', async (t) => {
+  const { post, deliveries } = createRuntime(t)
+  assert.equal((await post('newsletter', { ...reservation, website: 'bot' })).status, 400)
+  for (let count = 0; count < 8; count++) {
+    assert.equal(
+      (await post('newsletter', { email: 'visitor' + count + '@example.com' })).status,
+      204,
+    )
+  }
+  const limited = await post('reservation', reservation)
+  assert.equal(limited.status, 429)
+  assert.equal(limited.headers.get('retry-after'), '60')
+  assert.equal(deliveries.length, 8)
+})
+
+test('provider authentication and quota errors release the claim for explicit retries', async (t) => {
+  for (const status of [401, 403, 429]) {
+    const { post, deliveries } = createRuntime(t, { status })
+    const result = await post('newsletter', reservation)
+    assert.equal(result.status, 503)
+    if (status === 429) assert.equal(result.headers.get('retry-after'), '60')
+    assert.equal((await post('newsletter', reservation)).status, 503)
+    assert.equal(deliveries.length, 2)
+  }
+})
+
+test('an ambiguous provider failure prevents resending during the duplicate window', async (t) => {
+  const { post, deliveries } = createRuntime(t, { status: 502 })
+  assert.equal((await post('newsletter', reservation)).status, 502)
+  assert.equal((await post('newsletter', reservation)).status, 409)
+  assert.equal(deliveries.length, 1)
 })

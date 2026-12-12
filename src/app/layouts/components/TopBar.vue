@@ -59,7 +59,7 @@ async function closeMenu(restoreFocus = false) {
           <a class="button primary" href="#booking">{{ t('header.startTrial') }}</a>
         </div>
       </div>
-      <div v-show="expanded" id="mini-menu" class="mobile-menu panel">
+      <div id="mini-menu" class="mobile-menu panel" :hidden="!expanded">
         <ClubNav
           :label="t('header.mainNavigation')"
           :current-section="currentSection"

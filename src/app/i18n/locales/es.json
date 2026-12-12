@@ -169,6 +169,8 @@
     "subscriptionRequestReceived": "Recibimos tu solicitud de suscripción al boletín."
   },
   "header": {
+    "languageLoadError": "No se pudo cargar el idioma. Inténtalo de nuevo.",
+    "skipToContent": "Ir al contenido",
     "closeMenu": "Cerrar menú",
     "openMenu": "Abrir menú",
     "mainNavigation": "Navegación principal",

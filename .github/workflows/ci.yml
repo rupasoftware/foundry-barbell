@@ -14,15 +14,6 @@ concurrency:
 jobs:
   checks:
     uses: ./.github/workflows/website-checks.yml
-    with:
-      node-versions: '["24.x"]'
-      audit: true
-      unit: true
-      integration: true
-      quality: true
-      preview-quality: true
-      site-url: 'https://foundry-barbell.example'
-
   codeql:
     name: CodeQL
     runs-on: ubuntu-latest

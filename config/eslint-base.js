@@ -4,7 +4,16 @@ import globals from 'globals'
 
 export function websiteLint({ vuePreset = 'essential', ignoredPaths = [] } = {}) {
   return [
-    { ignores: ['dist/**', 'test-results/**', 'playwright-report/**', ...ignoredPaths] },
+    {
+      ignores: [
+        'dist/**',
+        'test-results/**',
+        'playwright-report/**',
+        '.wrangler/**',
+        '.lighthouseci/**',
+        ...ignoredPaths,
+      ],
+    },
     js.configs.recommended,
     ...vue.configs['flat/' + vuePreset],
     {
@@ -12,7 +21,15 @@ export function websiteLint({ vuePreset = 'essential', ignoredPaths = [] } = {})
       languageOptions: { globals: globals.browser },
     },
     {
-      files: ['*.config.{js,mjs,cjs}', 'loader.mjs', '{config,server,scripts,test}/**/*.{js,mjs,cjs}'],
+      files: ['{functions,server}/**/*.js'],
+      languageOptions: { globals: globals.worker },
+    },
+    {
+      files: [
+        '*.config.{js,mjs,cjs}',
+        'lighthouserc.cjs',
+        '{config,scripts,test}/**/*.{js,mjs,cjs}',
+      ],
       languageOptions: { globals: globals.node },
     },
   ]

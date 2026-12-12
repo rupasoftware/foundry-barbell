@@ -191,6 +191,8 @@
 .track-card,
 .coach-card {
   display: grid;
+  content-visibility: auto;
+  contain-intrinsic-block-size: auto 130px;
   align-items: center;
   grid-template-columns: 132px 1fr;
   gap: 17px;

@@ -1,11 +1,11 @@
 <script setup>
-import { watch } from 'vue'
+import { defineAsyncComponent, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import TopBar from './layouts/components/TopBar.vue'
-import FooterInfo from './layouts/components/FooterInfo.vue'
-import HomePage from '../domains/home/pages/HomePage.vue'
+const FooterInfo = defineAsyncComponent(() => import('./layouts/components/FooterInfo.vue'))
+const HomePage = defineAsyncComponent(() => import('../domains/home/pages/HomePage.vue'))
 
-const { locale } = useI18n({ useScope: 'global' })
+const { locale, t } = useI18n({ useScope: 'global' })
 
 watch(locale, (code) => {
   document.documentElement.lang = code
@@ -13,8 +13,9 @@ watch(locale, (code) => {
 </script>
 
 <template>
+  <a class="button skip-link" href="#content">{{ t('header.skipToContent') }}</a>
   <TopBar />
-  <main>
+  <main id="content" tabindex="-1">
     <HomePage />
   </main>
   <FooterInfo />
